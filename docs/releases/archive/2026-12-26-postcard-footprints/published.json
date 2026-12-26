@@ -1,0 +1,11 @@
+{
+  "id": "2a965a34-74ab-457c-89f6-de16a1286d87",
+  "ssl_url": "https://bravecat.netlify.app",
+  "published_deploy": {
+    "id": "6b2f80dd0907d3723370f1b8",
+    "state": "ready",
+    "title": "BraveCat a1456cf5d27fde3963d2fbf716720ca80f6737e8",
+    "deploy_ssl_url": "https://6b2f80dd0907d3723370f1b8--bravecat.netlify.app",
+    "published_at": "2026-12-26T08:55:12.289Z"
+  }
+}

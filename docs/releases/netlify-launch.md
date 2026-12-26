@@ -4,6 +4,10 @@
 
 目标：用户指定 `*.netlify.app`。部署当前免费本机存档 Web/PWA，不需要 API、数据库、账号或 CDN 环境变量。
 
+## 2026-12-26 旅行相册与重游来信（当前生产）
+
+[正式站点](https://bravecat.netlify.app/) 已发布主分支 `a1456cf5d27fde3963d2fbf716720ca80f6737e8`，对应 [Netlify 部署 6b2f80dd0907d3723370f1b8](https://app.netlify.com/projects/bravecat/deploys/6b2f80dd0907d3723370f1b8)。足迹地图、相遇进度和重游惊喜已上线。357 项 HTTPS 校验、旧版存档升级和离线地图验收通过。详见[发布归档](archive/2026-12-26-postcard-footprints/README.md)。
+
 ## 可重复构建
 
 - 仓库根目录运行 `npm ci`、`npm run build`，发布目录为 `apps/web/dist`，Node.js 24。
@@ -72,8 +76,8 @@ I01–I04 的修复、截图与验证见 [修复报告](../audits/home-item-visu
 三个主题常驻饭碗与水碗，并调整进食位置、朝向及动画内置碗的合成。详见 [修复报告](../audits/home-feeding-place-2026-09-30.md) 和 [发布归档](archive/2026-09-30-feeding-place/README.md)。公网 150/150 文件校验与旧 PWA 存档升级验证通过；真机安装和系统分享未在本轮验证。
 
 
-## 2026-09-30 用品与地毯摆放调整（当前生产）
+## 2026-09-30 用品与地毯摆放调整（历史快照）
 
-当前生产为 [6abc8a3fe81507debcb94a93](https://app.netlify.com/projects/bravecat/deploys/6abc8a3fe81507debcb94a93)，源码 `d5749a6d6c91ddf778dbd4d550d9929f9d9b99c6`。CI/E2E 成功后通过 Netlify CLI 发布完整冻结产物。猫窝与毯边分开，隧道缩小并偏置，同步猫姿势与遮挡；常驻双碗保留。素材字节不变，旧部署、母版及归档保留。
+当时生产为 [6abc8a3fe81507debcb94a93](https://app.netlify.com/projects/bravecat/deploys/6abc8a3fe81507debcb94a93)，源码 `d5749a6d6c91ddf778dbd4d550d9929f9d9b99c6`。CI/E2E 成功后通过 Netlify CLI 发布完整冻结产物。猫窝与毯边分开，隧道缩小并偏置，同步猫姿势与遮挡；常驻双碗保留。素材字节不变，旧部署、母版及归档保留。
 
 [本轮归档](archive/2026-09-30-home-layout/README.md) 包含 A/B/F 前后比较、四活动与动画采样、包指纹、主域名截图及旧存档升级证据。设备截图为浏览器模拟。

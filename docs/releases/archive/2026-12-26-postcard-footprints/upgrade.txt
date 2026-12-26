@@ -1,0 +1,20 @@
+/assets/index-C3jnuTqH.js
+saved false
+reload retained false
+/assets/index-C3jnuTqH.js
+saved true
+reload retained true
+home retained /assets/index-C3jnuTqH.js true
+expected /assets/index-DatWmxPG.js
+0 [ 'installing', undefined, 'activated' ]
+1 [ 'installing', undefined, 'activated' ]
+2 [ 'installing', undefined, 'activated' ]
+3 [ 'installing', undefined, 'activated' ]
+4 [ 'installing', undefined, 'activated' ]
+5 [ 'installing', undefined, 'activated' ]
+6 [ 'installing', undefined, 'activated' ]
+7 [ undefined, undefined, 'activated' ]
+home retained /assets/index-DatWmxPG.js true
+home retained /assets/index-DatWmxPG.js true
+offline OK
+offline scroll & return passed [ 761, 270, 270 ]
