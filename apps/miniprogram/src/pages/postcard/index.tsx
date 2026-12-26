@@ -4,9 +4,10 @@
  * 合成失败时回退到「场景图 + 小猫图层 + 信纸」的分层展示。
  * 会话分享走 onShareAppMessage 开放能力（useShareAppMessage）。
  */
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useRouter, useShareAppMessage } from '@tarojs/taro'
 import { Image, Text, View } from '@tarojs/components'
+import { getFootprints, REVISIT_MESSAGE } from '@bravecat/core/footprints'
 import {
   resolvePostcardComposition,
 } from '@bravecat/core/postcards'
@@ -49,6 +50,11 @@ export default function PostcardDetail() {
   const destinationName = findDestination(
     postcard?.destinationId ?? receivedSouvenir?.destinationId,
   )?.name ?? '远方'
+  const progress = useMemo(
+    () => kind === 'postcards' ? getFootprints(game.postcards.received, STARTER_CATALOG) : null,
+    [game.postcards.received, kind],
+  )
+  const place = progress?.places.find(entry => entry.id === postcard?.destinationId)
 
   useShareAppMessage(() => ({
     title: postcard
@@ -189,6 +195,20 @@ export default function PostcardDetail() {
             </View>
           )}
 
+          {composition.work && (
+            <Text className="muted small share-hint">场景灵感来自《{composition.work}》</Text>
+          )}
+          {place && (
+            <View className="postcard-progress">
+              {progress?.surpriseIds.has(postcard.id) && (
+                <View className="postcard-reunion">
+                  <Text>重游惊喜</Text>
+                  <Text>{REVISIT_MESSAGE}</Text>
+                </View>
+              )}
+              <Text>{place.name}　相遇 {place.collected} / {place.total}</Text>
+            </View>
+          )}
           <View
             className={`card-action save-button${exportBusy ? ' disabled' : ''}`}
             onClick={() => void exportPostcard()}

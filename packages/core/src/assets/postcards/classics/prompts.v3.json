@@ -1,0 +1,372 @@
+{
+  "reference": "apps/web/public/scenes/scene--australia-sydney-opera-house--companion-rare--v01.webp",
+  "template": "Use case: illustration-story. Paint one new scene in the SAME SERIES as attached reference 1. Reference is the visual style master ONLY: match the quiet pale luminous vintage watercolor, exact restrained pigment strength, value range, low contrast, fine warm graphite lines and subtle velvety ivory paper throughout. Replace ALL its content, architecture and layout with the following scene, include the Sydney landmark only if explicitly described. Horizontal full-bleed 4:3. {scene}. Knee-height view. Spacious composition, one precise intimate gesture, realistic relative sizes, distant scenery through layers of air. Leave the lower {side} clear of obstructions as a wide continuous level {ground} covering the bottom third of the painting. A pet will be added to that empty spot later; do NOT draw a cat, pet stand-in, shadow placeholder, marks or guide. Use soft diffuse light from upper left, soft contact shadows. Faded mineral hues, dusty slate blues, light moss, pale honey and soft burnt sienna. Avoid saturated bright colors, postcard borders, vignettes, lettering, pure whites, harsh outlines, deep blacks, 3D, camera effects. No recognizable characters or movie shots.",
+  "scenes": [
+    {
+      "id": "china-beijing-forbidden-city-corner-tower--day-signature",
+      "scene": "Beijing Forbidden City ornate corner tower across a willow lined moat in spring sunshine. In the right foreground an elderly Chinese kite maker squats smiling winding a reel. His tiny swallow shaped paper kite is hovering very low at x 51% y 55%, muted red trailing tail",
+      "side": "left",
+      "ground": "sandstone promenade"
+    },
+    {
+      "id": "china-beijing-forbidden-city-corner-tower--golden-hour",
+      "scene": "Forbidden City corner tower across Beijing moat at soft apricot sunset. A lady kneeling on the left finishes a little yellow ginkgo leaf fan, holding the fan out horizontally to her right at x 47% y 67%. A few ginkgo leaves on cobbles",
+      "side": "right",
+      "ground": "grey stone pavement"
+    },
+    {
+      "id": "japan-kyoto-fushimi-inari-taisha--day-signature",
+      "scene": "Kyoto Fushimi Inari winding colonnade of soft russet torii gates, plain without writing. Japanese shrine sweeper kneels on right, bamboo broom at rest, smiling as she points at a single large red maple leaf on the path near center x 50% y 82%",
+      "side": "left",
+      "ground": "smooth stone path"
+    },
+    {
+      "id": "japan-kyoto-fushimi-inari-taisha--golden-hour",
+      "scene": "Late sunlight through a winding row of faded vermilion torii in Kyoto Fushimi Inari, no writing. A man on the left in a linen jacket playing a bamboo flute sitting on a low stone, his eyes shut. Other visitors far up the path",
+      "side": "right",
+      "ground": "old stone pathway"
+    },
+    {
+      "id": "japan-kyoto-fushimi-inari-taisha--companion-rare",
+      "scene": "Fushimi Inari mossy path and muted orange torii in Kyoto, no text. Small lively Japanese raccoon dog peeking curiously from behind a pillar on the right of the path, low down, facing left at x 68% y 67%. A single pine cone in between",
+      "side": "left",
+      "ground": "sun dappled stone"
+    },
+    {
+      "id": "singapore-singapore-merlion--day-signature",
+      "scene": "Bright hazy Singapore bay with unmistakable white Merlion spouting water on right midground. On the left a kneeling woman arranges white frangipani flowers in a basket, holding one fragrant blossom low at x 48% y 68% to her right",
+      "side": "right",
+      "ground": "pale granite promenade"
+    },
+    {
+      "id": "singapore-singapore-merlion--golden-hour",
+      "scene": "Singapore bay Merlion fountain at pale pink dusk in left distance, skyline across water. A boy on far right in shorts at a crouch is blowing iridescent soap bubbles over empty space to left. One clear bubble x 43% y 55%",
+      "side": "left",
+      "ground": "warm limestone pavement"
+    },
+    {
+      "id": "singapore-singapore-merlion--companion-rare",
+      "scene": "Singapore bay Merlion spraying water and hazy skyline. A little smooth coated brown otter sits upright left of center at edge of stone promenade x 35% looking to the right with whiskers raised, damp pawprints and little drops on the paving",
+      "side": "right",
+      "ground": "wide pale stone slabs"
+    },
+    {
+      "id": "australia-sydney-opera-house--day-signature",
+      "scene": "Fresh morning Sydney Opera House across the blue grey harbour on the right, soft billowing clouds. A friendly Australian ferry captain waves from his small moored ferry on left, behind wooden pier. His waving hand is high enough to be seen clearly",
+      "side": "right",
+      "ground": "honey wooden pier boards"
+    },
+    {
+      "id": "australia-sydney-opera-house--golden-hour",
+      "scene": "Sydney Opera House across the water at a pale honey sunset. A smiling woman sits on the right on the wharf knitting a pale blue wool shawl which spills over her lap, one end spread FLAT on ground over the entire lower left quarter. Wool basket on right",
+      "side": "left",
+      "ground": "thick flat powder blue woven blanket on the pier"
+    },
+    {
+      "id": "australia-sydney-opera-house--companion-rare",
+      "scene": "Sydney Opera House across the quiet harbour in this same reference style. Foreground pier, a real white seagull at x 68% facing left, wings half open, one of its pale feathers drifting down towards center x 50% y 58%. Sailboats far behind",
+      "side": "left",
+      "ground": "tan sandstone pier"
+    },
+    {
+      "id": "france-paris-eiffel-tower--day-signature",
+      "scene": "Paris Eiffel Tower rising in the distance to right in spring. On the left edge a florist crouches by buckets of pale pink tulips, looking down to right, offering one low tulip horizontally at x 49% y 63%",
+      "side": "right",
+      "ground": "soft light stone path"
+    },
+    {
+      "id": "france-paris-eiffel-tower--golden-hour",
+      "scene": "Eiffel Tower at dusk on left. Parisian park lawn by a low stone curb. A smiling accordion player sitting on the right in striped shirt, playing with eyes closed, his open case beside him on right, street lanterns glowing",
+      "side": "left",
+      "ground": "short meadow grass"
+    },
+    {
+      "id": "united-kingdom-london-tower-bridge--day-signature",
+      "scene": "London Tower Bridge across the Thames under soft blue sky with high clouds. To the right an artist sits on a folding stool, holding up a pencil to measure a subject to his left, his sketchbook resting on his lap, no text",
+      "side": "left",
+      "ground": "broad flagstone embankment"
+    },
+    {
+      "id": "united-kingdom-london-tower-bridge--golden-hour",
+      "scene": "Tower Bridge London in soft golden mist after rain. At far left woman in pale ochre raincoat holds an open umbrella out to her right over the empty foreground, bent low with a smile, looking down. Little puddle near x 50% reflects umbrella",
+      "side": "right",
+      "ground": "slightly damp flagstones"
+    },
+    {
+      "id": "italy-rome-colosseum--day-signature",
+      "scene": "Roman Colosseum in the left distance, umbrella pines. At the right a young street performer kneels on one knee rolling a small red juggling ball into the empty paving on left; the ball x 50% y 80%. Other two balls in his hand",
+      "side": "left",
+      "ground": "sunlit flat cobblestones"
+    },
+    {
+      "id": "italy-rome-colosseum--golden-hour",
+      "scene": "Rome Colosseum glowing at sunset behind stone terraces. A woman tourist in linen hat seated left with folded picnic cloth, mouth open in a big yawn, a friend beside her smiles, facing the empty space to right",
+      "side": "right",
+      "ground": "broad travertine terrace"
+    },
+    {
+      "id": "egypt-giza-pyramids--day-signature",
+      "scene": "Three Giza pyramids under pale morning desert sky. On left foreground a friendly Egyptian guide in white kneels drawing a tiny triangle in the sand with a twig. The open corner of his triangle ends at x 46% y 82%",
+      "side": "right",
+      "ground": "smooth fine pale sand"
+    },
+    {
+      "id": "egypt-giza-pyramids--golden-hour",
+      "scene": "Giza pyramids in pale distant golden sunset, long low shadows. A man in indigo at right leads a saddled camel away into the distance turning to look back over his shoulder at the empty path behind, footprints curve rightward",
+      "side": "left",
+      "ground": "buff sand trail"
+    },
+    {
+      "id": "egypt-giza-pyramids--companion-rare",
+      "scene": "Pyramids of Giza hazy behind desert dunes, mild afternoon. A little fennec fox with enormous ears on left crouched in sand looking curiously to right, x 34%, feet at y 76%, tracks trailing behind, one small tuft of desert grass",
+      "side": "right",
+      "ground": "fine sand"
+    },
+    {
+      "id": "united-states-new-york-brooklyn-bridge--day-signature",
+      "scene": "Brooklyn Bridge wooden pedestrian walkway with stone Gothic arches, diagonal web of cables, skyline of New York. A runner with sneakers and plain sweatshirt, crouching on right and smiling, stopping to retie shoes. The long shoelace trails to x 51% y 84%",
+      "side": "left",
+      "ground": "pale horizontal timber planks"
+    },
+    {
+      "id": "united-states-new-york-brooklyn-bridge--golden-hour",
+      "scene": "Brooklyn Bridge wooden walkway and gothic arch tower, sunset glow on Manhattan. A street photographer kneels on the left with a little black camera held at chest level aiming toward the open space to the right, smiling with one eye closed",
+      "side": "right",
+      "ground": "wide wooden boards"
+    },
+    {
+      "id": "peru-cusco-machu-picchu--day-signature",
+      "scene": "Machu Picchu green terraces and iconic Huayna Picchu peak at daybreak in middle distance, Peruvian weaver in muted rose woven shawl crouching on right, drawing long ochre wool yarn from a little ball to left on stone path x 45% y 81%",
+      "side": "left",
+      "ground": "broad smooth stone with a trailing thread"
+    },
+    {
+      "id": "peru-cusco-machu-picchu--golden-hour",
+      "scene": "Machu Picchu at warm sunset through layers of mist. Left, small hiking party with local guide bundled in wool, standing at overlook edge turned away to admire a far soaring condor silhouetted in the upper left above the peak. White mist pools between terraces",
+      "side": "right",
+      "ground": "level stone platform"
+    },
+    {
+      "id": "china-beijing-mutianyu-great-wall--day-signature",
+      "scene": "Mutianyu Great Wall winding along pale green Chinese mountains, spring, blue cloudy sky. Far right girl sitting on a stone step smiles blowing a white dandelion, tiny white seed parachutes scattered in the breeze with one prominent seed x 45% y 53%",
+      "side": "left",
+      "ground": "grey brick walkway"
+    },
+    {
+      "id": "china-beijing-mutianyu-great-wall--golden-hour",
+      "scene": "Mutianyu Great Wall winding over amber autumn hills at sunset, crenellations and watchtower. An older Chinese hiker on left in a plain tan jacket sitting on a low step, massaging his knee and smiling down toward the right. Water flask and walking sticks beside him",
+      "side": "right",
+      "ground": "warm worn grey bricks"
+    },
+    {
+      "id": "china-shanghai-the-bund--day-signature",
+      "scene": "Shanghai Bund morning promenade, across river oriental pearl tower and Shanghai tower. On right a Chinese woman in pale silk doing tai chi, balancing in golden rooster stance, one leg lifted, other people doing tai chi in distance",
+      "side": "left",
+      "ground": "wide grey granite promenade"
+    },
+    {
+      "id": "china-shanghai-the-bund--golden-hour",
+      "scene": "Shanghai Bund hazy pink sunset with colonial facades on left and skyline beyond river on right. A street violinist in a light coat at left playing music, a vintage lamps glow, open case tucked next to his foot",
+      "side": "right",
+      "ground": "stone riverside walk"
+    },
+    {
+      "id": "china-xian-giant-wild-goose-pagoda--day-signature",
+      "scene": "Xian Big Wild Goose Pagoda in the distance, square tapering brick tower with seven eaves, park. In right foreground elderly Chinese man in light jacket doing water calligraphy with a big wet brush on paving. Just a single dark curling wet stroke arcs toward x 48% y 82%, no letters",
+      "side": "left",
+      "ground": "light grey paving"
+    },
+    {
+      "id": "china-xian-giant-wild-goose-pagoda--golden-hour",
+      "scene": "Seven story Giant Wild Goose Pagoda in Xian under soft honey sky. Left, a young lady in pale peach flowing hanfu holds a silk round fan dangling a long small blue tassel at x 44% y 68%. Peach blossoms drift down",
+      "side": "right",
+      "ground": "sunlit broad flagstones"
+    },
+    {
+      "id": "china-guilin-elephant-trunk-hill--day-signature",
+      "scene": "Guilin Elephant Trunk Hill stone arch covered with trees across pale blue Li river. On left a bamboo raft fisherman wearing a woven conical hat squats on raft just below a wide stone landing, waving with a raised hand, pole beside him",
+      "side": "right",
+      "ground": "warm stone landing at water’s edge"
+    },
+    {
+      "id": "china-guilin-elephant-trunk-hill--golden-hour",
+      "scene": "Elephant Trunk Hill at sunset in Guilin on the Li river. On right elderly woman on a low stool braids reeds into a mat, a pale golden woven reed mat extends flat across lower left floor from her feet. Wicker basket beside her",
+      "side": "left",
+      "ground": "broad flat woven reed mat"
+    },
+    {
+      "id": "china-guilin-elephant-trunk-hill--companion-rare",
+      "scene": "Guilin Elephant Trunk Hill on the Li river in milky morning mist. A single black cormorant perched at left on a moored bamboo raft drying its outstretched wings, looks over to the right, tranquil reflections",
+      "side": "right",
+      "ground": "broad flat stone landing"
+    },
+    {
+      "id": "china-dongguan-xiliubeipo-village--day-signature",
+      "scene": "European style red roof village and towers at Xiliubeipo village Songshan Lake Dongguan in China, little red tram crossing stone arch bridge over lake behind. On left, groundskeeper kneels holding out a freshly fallen white plumeria blossom x 48% y 67%",
+      "side": "right",
+      "ground": "clean footpath paved in beige stone"
+    },
+    {
+      "id": "china-dongguan-xiliubeipo-village--golden-hour",
+      "scene": "Songshan Lake Xiliubeipo village Dongguan, European red brick lakeside castle at golden hour. Little red tram stopped on right at a raised platform, conductor in simple navy uniform leaning from door holding up a hand smiling to left. No lettering",
+      "side": "left",
+      "ground": "wide safe platform separate from rails"
+    },
+    {
+      "id": "china-hangzhou-west-lake-leifeng-pagoda--day-signature",
+      "scene": "Hangzhou West Lake distant Leifeng Pagoda on wooded hill across still green water, elegant weeping willows. A lady on left kerchief and blue jacket sits low by a flat large basket of freshly picked green tea leaves, extending a sprig at x 46% y 67%",
+      "side": "right",
+      "ground": "broad stone lakeshore"
+    },
+    {
+      "id": "china-hangzhou-west-lake-leifeng-pagoda--golden-hour",
+      "scene": "Hangzhou West Lake sunset and Leifeng Pagoda reflected in ripples. On right a man in linen shirt crouches, releasing a little paper boat from the edge of the wooden landing onto the water near x 55% y 67%. Flat jetty across foreground",
+      "side": "left",
+      "ground": "broad cedar jetty boards"
+    },
+    {
+      "id": "india-agra-taj-mahal--day-signature",
+      "scene": "Agra Taj Mahal and garden pool on pale sunny day. On right a friendly Indian gardener in green linen and straw hat kneels and waters small border of flowers with a copper watering can, a little trickle of water crosses paving at x 48% y 85%",
+      "side": "left",
+      "ground": "flat light sandstone path"
+    },
+    {
+      "id": "india-agra-taj-mahal--golden-hour",
+      "scene": "Taj Mahal and Yamuna river at pale apricot sunset. A lady in a flowing pale ochre sari at left at lookout raises one arm to point up at a small flock of distant birds over the dome in the upper center. Fine luminous haze",
+      "side": "right",
+      "ground": "flat sandstone terrace"
+    },
+    {
+      "id": "india-agra-taj-mahal--companion-rare",
+      "scene": "Agra Taj Mahal gardens in pale morning light. On right forecourt, a real Indian palm squirrel with three pale back stripes, perched at x 65%, looks left with a nut held in tiny paws, tail high. A dropped almond on the path at x 49% y 81%",
+      "side": "left",
+      "ground": "paved garden path"
+    },
+    {
+      "id": "turkey-istanbul-hagia-sophia--day-signature",
+      "scene": "Hagia Sophia Istanbul and four slender minarets behind park, soft daylight. To the right a friendly Turkish tea vendor sits on a small stool holding a tiny tulip shaped tea glass. He has put a shallow blue and white saucer of WATER on the pavement x 51% y 82% in front of him",
+      "side": "left",
+      "ground": "old stone square"
+    },
+    {
+      "id": "turkey-istanbul-hagia-sophia--golden-hour",
+      "scene": "Hagia Sophia Istanbul at dusk across a lively square, slender minarets. At far left a friendly Turkish carpet vendor seated on a low stool finishing the tassels on a faded terracotta carpet unrolled across the whole foreground. Warm lamplight, muted rug pattern",
+      "side": "right",
+      "ground": "wide flat faded woven rug"
+    },
+    {
+      "id": "turkey-istanbul-hagia-sophia--companion-rare",
+      "scene": "Istanbul Hagia Sophia and four minarets, under flowering tree at noon. A tiny brown sparrow perched on right end of a low park bench at x 70%, facing left and peeping, wisps of down drifting toward empty pavement below",
+      "side": "left",
+      "ground": "smooth beige paving"
+    },
+    {
+      "id": "brazil-rio-de-janeiro-christ-the-redeemer--day-signature",
+      "scene": "Rio de Janeiro Christ the Redeemer statue on Corcovado mountain across the bay in mist. Small beach football match in distance. On left a young Brazilian football player in plain pale green shirt passes a scuffed football gently to his right along the ground, ball x 47% y 80%",
+      "side": "right",
+      "ground": "firm golden beach sand"
+    },
+    {
+      "id": "brazil-rio-de-janeiro-christ-the-redeemer--golden-hour",
+      "scene": "Rio de Janeiro sunset, recognizable Christ the Redeemer statue on the mountain behind a hazy panoramic bay from a viewpoint. A smiling Brazilian woman on right seated playing an acoustic guitar, her eyes looking down to left. Soft pink cloud trails",
+      "side": "left",
+      "ground": "sunlit wooden terrace"
+    },
+    {
+      "id": "south-africa-cape-town-table-mountain--day-signature",
+      "scene": "Cape Town Table Mountain flat top, coastal city and bay, daylight. Kneeling woman botanist at right of a wildflower path holds one big pink protea bloom low over path at x 50% y 65% inviting someone to smell it",
+      "side": "left",
+      "ground": "pale sandy garden trail"
+    },
+    {
+      "id": "south-africa-cape-town-table-mountain--golden-hour",
+      "scene": "Table Mountain in Cape Town across bay, long flat glowing top rim under pale peach sky at sunset. A young man in a windbreaker seated left on a low rock points UP to a single small paraglider high in central open sky, birds trail behind",
+      "side": "right",
+      "ground": "wide flat granite outcrop"
+    },
+    {
+      "id": "south-africa-cape-town-table-mountain--companion-rare",
+      "scene": "Cape Town Table Mountain and bay through pearly sea mist. At right a little rock hyrax with round ears sitting on the sunlit edge of flat granite at x 68%, calm and facing left with feet tucked away, low wildflowers",
+      "side": "left",
+      "ground": "flat warm granite lookout stone"
+    },
+    {
+      "id": "mexico-yucatan-chichen-itza--day-signature",
+      "scene": "Chichen Itza El Castillo stone stepped pyramid, Yucatan blue sky. A Mexico park guide on left wearing a woven straw hat claps both hands once, looking toward the pyramid. Other visitors pause to listen some distance back",
+      "side": "right",
+      "ground": "flat compacted pale limestone gravel"
+    },
+    {
+      "id": "mexico-yucatan-chichen-itza--golden-hour",
+      "scene": "Chichen Itza El Castillo stepped pyramid in warm late sun, dappled shade. Right foreground a Mexican woman sitting on a folding stool, coiling a braided cord into a flat basket. End of the coral pink cord twists across the ground to x 47% y 82%",
+      "side": "left",
+      "ground": "packed pale earth path"
+    },
+    {
+      "id": "mexico-yucatan-chichen-itza--companion-rare",
+      "scene": "Chichen Itza in Mexico. Limestone stepped pyramid with square temple and blue grey sky. A solitary small spiny tailed iguana with fine textured scales sunning itself on left on a flat ruin stone at ground level head at x 40% y 70%, looking right across a bare path",
+      "side": "right",
+      "ground": "sunlit pale packed soil"
+    },
+    {
+      "id": "jordan-petra-al-khazneh--day-signature",
+      "scene": "Petra Al Khazneh sandstone treasury at the end of the Siq, muted rose stone canyon. On right Jordanian guide in a sand linen robe crouching down and pointing to a small spiral fossil in a palm sized stone at x 49% y 81%",
+      "side": "left",
+      "ground": "compact pale rose sand"
+    },
+    {
+      "id": "jordan-petra-al-khazneh--golden-hour",
+      "scene": "Petra treasury amid high sandstone walls glowing in evening light in Jordan. A man with patterned scarf on far left leads a saddled donkey leftward turning and raising his right hand in friendly farewell toward empty sand to his right. Long shadows",
+      "side": "right",
+      "ground": "firm sandy trail"
+    },
+    {
+      "id": "cambodia-siem-reap-angkor-wat--day-signature",
+      "scene": "Angkor Wat Cambodia with five lotus towers and reflection pool. On right by a flower basket a Cambodian woman squats offering an unopened pink lotus on a long stem horizontally at x 50% y 68% toward left",
+      "side": "left",
+      "ground": "wide sandstone walkway"
+    },
+    {
+      "id": "cambodia-siem-reap-angkor-wat--golden-hour",
+      "scene": "Angkor Wat at sunset, five distant towers and pond. Left, Cambodian grandpa seated in shade gently rocks sleeping baby wrapped in a pale blanket. One warm band of sun on the ground to his right. Amber reflections",
+      "side": "right",
+      "ground": "smooth stone terrace"
+    },
+    {
+      "id": "cambodia-siem-reap-angkor-wat--companion-rare",
+      "scene": "Angkor Wat towers and pond, dragonflies in a pale blue morning. To right in middle distance a white egret at water’s edge. Close to center one delicate large blue dragonfly hovering above the stone at x 49% y 56%, soft translucent wings",
+      "side": "left",
+      "ground": "smooth sandstone causeway"
+    },
+    {
+      "id": "new-zealand-fiordland-milford-sound--day-signature",
+      "scene": "Milford Sound New Zealand beautiful Mitre Peak and waterfalls across calm fjord in cloud-soft light. A kayaker in a mustard vest in a small red kayak on left just beyond pier turns right with a friendly hand raised, paddle across boat",
+      "side": "right",
+      "ground": "broad weathered wooden dock"
+    },
+    {
+      "id": "new-zealand-fiordland-milford-sound--golden-hour",
+      "scene": "New Zealand Milford Sound Mitre Peak and distant dusk light on fjord. On the far right a bundled hiker sits reading on a wooden dock, maroon check picnic blanket spread flat over the left part of dock, mug by his feet",
+      "side": "left",
+      "ground": "flat picnic blanket on dock"
+    },
+    {
+      "id": "new-zealand-fiordland-milford-sound--companion-rare",
+      "scene": "New Zealand Milford Sound with Mitre Peak behind misty waterfalls across the fjord. A lively small New Zealand fantail bird on a low driftwood log at left x 33% facing right, tail fanned open. Grey pebbles on shore",
+      "side": "right",
+      "ground": "flat pale gravel lakeshore"
+    },
+    {
+      "id": "morocco-ouarzazate-ait-benhaddou--day-signature",
+      "scene": "Morocco fortified village Ait Benhaddou earthen towers on hill beyond riverbed. On right a Moroccan potter in blue robe sits on low bench placing a small handpainted shallow dish of WATER on earth, dish x 48% y 82%, a few terracotta jars at right",
+      "side": "left",
+      "ground": "firm pale sunbaked earth"
+    },
+    {
+      "id": "morocco-ouarzazate-ait-benhaddou--golden-hour",
+      "scene": "Ait Benhaddou Morocco adobe kasbah in glowing soft desert sunset. On left a Moroccan spice merchant in linen holds a little sprig of fresh mint at x 49% y 64%, sitting beside a low tray bearing a silver tea pot. In front an unrolled pale kilim",
+      "side": "right",
+      "ground": "broad flat woven kilim rug"
+    }
+  ]
+}

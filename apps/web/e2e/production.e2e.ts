@@ -1,5 +1,6 @@
+import { createHash } from 'node:crypto'
 import { createServer } from 'node:http'
-import { readFile } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test, type Page } from '@playwright/test'
@@ -7,6 +8,7 @@ import { adoptCat, createInitialGameState } from '../../../packages/core/src/gam
 import { createPlanTrip } from '../../../packages/core/src/planTrip'
 import { planItinerary } from '../../../packages/core/src/itinerary/index'
 import { selectTripContent } from '../../../packages/core/src/selection/index'
+import type { Destination } from '../../../packages/core/src/assets/index'
 import { STARTER_CATALOG, STARTER_DESTINATIONS } from '../../../packages/core/src/assets/starterCatalog'
 import { lockStory, STORIES } from '../../../packages/core/src/stories/index'
 
@@ -49,7 +51,7 @@ test('正式窄屏：只展示已寄到一幕，可保存单卡，无云入口�
   await page.getByRole('button', { name: /米诺.*1\/4 封来信/ }).click()
   await expect(page.getByRole('button', { name: '下一页' })).toBeDisabled()
   await expect(page.getByLabel('故事尾页')).toHaveCount(0)
-  await expect(page.locator('canvas')).toHaveAttribute('width', '1200')
+  await expect(page.locator('.drawer canvas')).toHaveAttribute('width', '1200')
   await expect(page.getByText('这张明信片暂时没有展开')).toHaveCount(0)
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: '保存或分享这一幕' }).click()
@@ -71,7 +73,7 @@ test('正式 PWA：离线重载补齐四幕、尾页，全部发布画面缓存�
   await openStories(page)
   await page.getByRole('button', { name: /米诺.*已收齐/ }).click()
   for (let index = 0; index < 4; index++) {
-    await expect(page.locator('canvas')).toHaveAttribute('width', '1200')
+    await expect(page.locator('.drawer canvas')).toHaveAttribute('width', '1200')
     await expect(page.getByText('这张明信片暂时没有展开')).toHaveCount(0)
     await page.getByRole('button', { name: '下一页' }).click()
   }
@@ -87,6 +89,56 @@ test('正式 PWA：离线重载补齐四幕、尾页，全部发布画面缓存�
   })
   expect(missing).toEqual({ stories: 8, homes: 32, scenes: 61 })
   await page.screenshot({ path: 'test-results/story-closing-offline.png', fullPage: true })
+})
+
+test('61 幅经典互动、50 幅旅行背景、62 幅旧图和 30 个动作均可离线解码', async ({ page, context }) => {
+  const paths = STARTER_CATALOG.destinations
+    .flatMap(({ sceneVariants }) => sceneVariants.map(scene => scene.imageSrc))
+    .filter(src => src.startsWith('/postcards/'))
+  expect(paths).toHaveLength(50)
+  expect(paths.every(src => src.endsWith('-v3.webp'))).toBe(true)
+  // 从旧文件名独立还原历史配方的 URL，避免清单漏配旧图时测试也随之漏检。
+  const artRoot = new URL('../../../packages/core/src/assets/', import.meta.url)
+  const original = paths.map(src => src.replace(/-v3\.webp$/, '.webp'))
+  const encounters = []
+  for (const folder of ['landmarks', 'rights-review']) {
+    const directory = `postcards/${folder}/`
+    const names = await readdir(new URL(directory, artRoot))
+    encounters.push(...names.filter(name => name.endsWith('-encounter.webp')).map(name => '/' + directory + name))
+  }
+  expect(encounters).toHaveLength(12)
+  const classics = STARTER_CATALOG.destinations
+    .flatMap(({ sceneVariants }) => sceneVariants.map(scene => scene.interaction?.imageSrc))
+    .filter((src): src is string => Boolean(src?.startsWith('/postcards/classics/')))
+  expect(classics).toHaveLength(61)
+  const checkedAssets = [...classics, ...original, ...encounters]
+  const expected = await Promise.all(checkedAssets.map(async src => {
+    const bytes = await readFile(new URL(src.slice(1), artRoot))
+    return createHash('sha256').update(bytes).digest('hex')
+  }))
+  const minho = STARTER_CATALOG.portraits[0]
+  const poses = [...Object.values(minho.poses), ...Object.values(minho.postcardActions)]
+  expect(poses).toHaveLength(30)
+  await page.goto('/')
+  await page.evaluate(async () => { await navigator.serviceWorker.ready })
+  await page.reload()
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true)
+  await context.setOffline(true)
+  const hashes = await page.evaluate(async sources => {
+    const fingerprints = []
+    for (const src of sources) {
+      const response = await fetch(src)
+      if (!response.ok) throw new Error(`离线缺少 ${src}`)
+      const data = await response.blob()
+      const image = await createImageBitmap(data)
+      image.close()
+      const hash = await crypto.subtle.digest('SHA-256', await data.arrayBuffer())
+      fingerprints.push(Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join(''))
+    }
+    return fingerprints
+  }, [...paths, ...poses, ...checkedAssets])
+  expect(hashes.slice(paths.length + poses.length)).toEqual(expected)
+  expect(new Set(hashes).size).toBe(paths.length + poses.length + checkedAssets.length)
 })
 
 test('正式 A/B/F 主题与猫窝隧道资源完整，切换后重载保留', async ({ page }) => {
@@ -140,7 +192,7 @@ test('Service Worker 更新激活后存档与离线故事仍在', async ({ page,
     await openStories(page)
     await expect(page.getByRole('button', { name: /米诺.*已收齐/ })).toBeVisible()
     await page.getByRole('button', { name: /米诺.*已收齐/ }).click()
-    await expect(page.locator('canvas')).toHaveAttribute('width', '1200')
+    await expect(page.locator('.drawer canvas')).toHaveAttribute('width', '1200')
   } finally {
     server.closeAllConnections()
     await new Promise<void>(resolve => server.close(() => resolve()))
@@ -165,13 +217,21 @@ test('正式本地备份包含故事，损坏文件不覆盖，导入后可回�
   await page.reload()
   await openStories(page)
   await page.getByRole('button', { name: /米诺.*已收齐/ }).click()
-  await expect(page.locator('canvas')).toHaveAttribute('width', '1200')
+  await expect(page.locator('.drawer canvas')).toHaveAttribute('width', '1200')
 })
 
 
-test('新安装后离线首次收到普通地标，完整图片与 PNG 导出可用', async ({ page, context }) => {
+const offlinePostcardTest = (title: string, edition: 'first' | 'revisit' | 'work') => test(title, async ({ page, context }) => {
+  const wishDestinationId = edition === 'work' ? STARTER_CATALOG.destinations.find(destination => (
+    destination.sceneVariants[0].imageSrc.startsWith('/postcards/rights-review/')
+  ))?.id : undefined
+  if (edition === 'work') expect(wishDestinationId).toBeTruthy()
   const requestedScenes: string[] = []
-  page.on('request', request => { if (request.resourceType() === 'image' && request.url().includes('/scenes/')) requestedScenes.push(request.url()) })
+  page.on('request', request => {
+    if (request.resourceType() === 'image' && /^\/(scenes|postcards)\//.test(new URL(request.url()).pathname)) {
+      requestedScenes.push(request.url())
+    }
+  })
   await page.goto('/')
   await expect(page.getByRole('heading', { name: '让它住进家里' })).toBeVisible()
   await page.evaluate(async () => { await navigator.serviceWorker.ready })
@@ -180,10 +240,17 @@ test('新安装后离线首次收到普通地标，完整图片与 PNG 导出可
   expect(requestedScenes).toEqual([])
   await context.setOffline(true)
   const now = Date.now()
-  const plan = createPlanTrip({ planItinerary, selectContent: selectTripContent })({
-    departsAt: now - 3 * 86400000, destinations: STARTER_DESTINATIONS,
+  const planTrip = createPlanTrip({ planItinerary, selectContent: selectTripContent })
+  const request = {
+    departsAt: now - 3 * 86400000, destinations: STARTER_DESTINATIONS, wishDestinationId,
     packedItemIds: [], travelerCatId: 'minho', portraitId: 'minho', catalog: STARTER_CATALOG,
-  }, () => 0)
+  }
+  const first = planTrip(request, () => 0)
+  const plan = edition === 'revisit' ? planTrip({
+    ...request,
+    earlierCopyByScene: new Map(first.content.postcards.map(({ recipe }) => [recipe.scene.id, recipe.copy.id])),
+  }, () => 0) : first
+  if (wishDestinationId) expect(plan.itinerary.destinationId).toBe(wishDestinationId)
   const state = {
     ...adoptCat(createInitialGameState(now), { id: 'minho', name: '米诺', portraitId: 'minho', adoptedAt: 0 }),
     travelByCat: { minho: { kind: 'planned', plan, note: '出门了', packedItems: [], itemOutcomes: [] } },
@@ -203,10 +270,29 @@ test('新安装后离线首次收到普通地标，完整图片与 PNG 导出可
     })
   }, state)
   await page.reload()
+  await expect(page.locator('.display-postcard canvas').first()).toHaveAttribute('width', '180')
+  await expect(page.locator('.display-postcard img')).toHaveCount(0)
   await page.getByRole('button', { name: /^相册/ }).click()
   await page.getByRole('list', { name: '收到的明信片' }).getByRole('button', { name: /^查看.*的明信片$/ }).first().click()
   const canvas = page.locator('.album-detail canvas')
   await expect(canvas).toHaveAttribute('width', '1200')
+  const latestCard = plan.content.postcards.at(-1)!.recipe
+  const destination: Destination = STARTER_CATALOG.destinations.find(({ id }) => id === plan.itinerary.destinationId)!
+  await expect(page.locator('.album-detail .composite-frame')).toHaveAccessibleName(
+    `${destination.name}的旅行明信片：${latestCard.copy.text}`,
+  )
+  const inspiration = page.locator('.album-detail .inspiration')
+  if (edition === 'work') {
+    expect(destination.work).toBeTruthy()
+    await expect(inspiration).toHaveText(`场景灵感来自《${destination.work}》`)
+  } else {
+    const scene = destination.sceneVariants.find(({ id }) => id === latestCard.scene.id)!
+    expect(latestCard.layers[0].src).toBe(`/postcards/classics/${scene.id}-v3.webp`)
+    const expected = edition === 'revisit' ? scene.revisit! : scene.interaction!
+    expect(latestCard.copy.text).toBe(expected.note)
+    expect(latestCard.layers[1].src).toBe(STARTER_CATALOG.portraits[0].postcardActions![expected.action])
+    await expect(inspiration).toHaveCount(0)
+  }
   await expect.poll(() => canvas.evaluate(node => {
     const pixels = (node as HTMLCanvasElement).getContext('2d')!.getImageData(0, 0, 1200, 660).data
     return pixels.some((value, index) => index % 4 === 3 && value > 0)
@@ -220,6 +306,10 @@ test('新安装后离线首次收到普通地标，完整图片与 PNG 导出可
   expect(png.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a')
   expect(png.length).toBeGreaterThan(10000)
 })
+
+offlinePostcardTest('新安装后离线首次收到经典地标互动版，专属来信与 PNG 导出可用', 'first')
+offlinePostcardTest('经典地标重游版离线展示第二套互动与来信，PNG 导出可用', 'revisit')
+offlinePostcardTest('新安装后离线首次收到作品主题明信片，专属来信与 PNG 导出可用', 'work')
 
 for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 }]) {
   test(`完整首页与窗台承托 ${viewport.width}×${viewport.height}`, async ({ page }) => {

@@ -3,16 +3,18 @@
  * 存档转移在小程序上下文重定义：没有文件下载/上传，导出=复制 JSON
  * 到剪贴板，导入=读剪贴板 JSON（取舍记录见 README）。
  */
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import Taro, { useDidShow } from '@tarojs/taro'
 import { Image, Text, View } from '@tarojs/components'
 import { resolvePostcardComposition } from '@bravecat/core/postcards'
+import { getFootprints } from '@bravecat/core/footprints'
 import {
   LANDMARK_SCENES_SHIPPING_ELIGIBLE,
 } from '@bravecat/core/assets/starterCatalog'
 import { cloudSync, controller, hydrateOnce } from '../../game/controller'
 import { useGameSnapshot, useSettleLoop } from '../../game/useGameClient'
 import CloudSyncSection from './CloudSyncSection'
+import FootprintMap from './FootprintMap'
 import {
   findDestination,
   findSouvenir,
@@ -22,7 +24,7 @@ import { drawerArt } from '../../game/copy'
 import { asset } from '../../platform/assetBase'
 import './index.scss'
 
-type AlbumView = 'postcards' | 'souvenirs'
+type AlbumView = 'postcards' | 'souvenirs' | 'footprints'
 
 const canRenderLandmarkScenes = (
   process.env.NODE_ENV === 'development' || LANDMARK_SCENES_SHIPPING_ELIGIBLE
@@ -39,6 +41,11 @@ export default function Album() {
   })
 
   const { game } = snapshot
+  const progress = useMemo(
+    () => getFootprints(game.postcards.received, STARTER_CATALOG),
+    [game.postcards.received],
+  )
+  const places = new Map(progress.places.map(place => [place.id, place]))
   const postcardsByPostmark = [...game.postcards.received].sort(
     (left, right) => right.revealAt - left.revealAt,
   )
@@ -71,7 +78,7 @@ export default function Album() {
     }
   }
 
-  const openDetail = (kind: AlbumView, id: string) => {
+  const openDetail = (kind: 'postcards' | 'souvenirs', id: string) => {
     void Taro.navigateTo({
       url: `/pages/postcard/index?kind=${kind}&id=${id}`,
     })
@@ -87,12 +94,25 @@ export default function Album() {
           <Text>明信片 {game.postcards.received.length}</Text>
         </View>
         <View
+          className={`tab${albumView === 'footprints' ? ' active' : ''}`}
+          onClick={() => setAlbumView('footprints')}
+        >
+          <Text>足迹 {progress.visited}</Text>
+        </View>
+        <View
           className={`tab${albumView === 'souvenirs' ? ' active' : ''}`}
           onClick={() => setAlbumView('souvenirs')}
         >
           <Text>纪念品 {game.souvenirs.received.length}</Text>
         </View>
       </View>
+
+      {albumView === 'footprints' && (
+        <FootprintMap
+          progress={progress}
+          onOpen={id => openDetail('postcards', id)}
+        />
+      )}
 
       {albumView === 'postcards' && (
         postcardsByPostmark.length > 0 ? (
@@ -105,9 +125,8 @@ export default function Album() {
                 STARTER_CATALOG,
                 postcard,
               )
-              const destinationName = findDestination(
-                postcard.destinationId,
-              )?.name ?? '远方'
+              const place = places.get(postcard.destinationId)
+              const destinationName = place?.name ?? '远方'
               return (
                 <View
                   key={postcard.id}
@@ -140,6 +159,14 @@ export default function Album() {
                   </View>
                   <View className="card-copy">
                     <Text className="card-title">{destinationName}</Text>
+                    {place && place.total > 0 && (
+                      <Text className="small encounter-count">
+                        相遇 {place.collected} / {place.total}
+                      </Text>
+                    )}
+                    {progress.surpriseIds.has(postcard.id) && (
+                      <Text className="small reunion-mark">重游惊喜</Text>
+                    )}
                     <Text className="muted small">
                       {composition.postmarkDate.slice(0, 10)}
                     </Text>

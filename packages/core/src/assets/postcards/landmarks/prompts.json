@@ -1,0 +1,100 @@
+{
+  "template": "Use case: illustration-story. A single full-bleed horizontal 4:3 travel game background illustration, 1200x900. Exquisite plein air watercolor on warm cold-pressed paper, fine colored pencil details, broken edges, clear luminous pigment, soft dappled shadows, airy atmospheric perspective. A lyrical, tactile sketchbook painting with confident expressive linework, lively tiny details and depth. Very low knee-height view. {scene}. Composition constraint: in the bottom quarter across the {side} half paint an unoccupied wide flat sunlit foreground {ground} surface with gentle grounding details only, space to later composite a small pet standing there. No cat, no main character, no text or lettering or signatures or graphic borders. Original view, no film stills or franchise designs.",
+  "scenes": {
+    "fuji-lake": {
+      "scene": "A symmetrical snow-crowned Mount Fuji across Lake Kawaguchi with pale apricot sunrise, mirror reflection, almost still blue skiff, framing pink cherry bough high at left",
+      "side": "right",
+      "ground": "sandy lakeshore with a few scattered cherry petals"
+    },
+    "fuji-maple": {
+      "scene": "Mount Fuji, autumn vista from an old teahouse deck, flaming red maple leaves and a little iron kettle on the left rail, cotton clouds drifting below the summit, late afternoon",
+      "side": "left",
+      "ground": "wood boards"
+    },
+    "venice-canal": {
+      "scene": "Venice Grand Canal, sculptural Rialto bridge at center right in warm morning sun, a gondolier among tiny ochre palazzo reflections, looking from a flower stall",
+      "side": "left",
+      "ground": "worn pale stone quay"
+    },
+    "venice-lantern": {
+      "scene": "A little canal under a humpbacked footbridge in Venice at indigo blue hour, peach lamps reflecting and a moored gondola, laundry overhead",
+      "side": "right",
+      "ground": "broad marble landing"
+    },
+    "santorini-roofs": {
+      "scene": "Oia, Santorini seen through an arch, whitewashed cycladic village, blue domes tumbling toward a brilliant cobalt Aegean, pink bougainvillea",
+      "side": "right",
+      "ground": "white stucco terrace"
+    },
+    "santorini-sails": {
+      "scene": "A white windmill in Oia above the Santorini caldera at tangerine sunset with sailing boats, tiny donkeys on a distant winding trail",
+      "side": "left",
+      "ground": "cobble courtyard"
+    },
+    "iguazu-rainbow": {
+      "scene": "Huge Iguazu falls, curving curtain of foaming waterfalls tumbling through tropical rainforest, rainbow in spray, swifts",
+      "side": "left",
+      "ground": "broad plank lookout deck"
+    },
+    "iguazu-mist": {
+      "scene": "A close scarlet bromeliad at left, blue butterflies over a rainforest path with a glimpse between tall trees of Iguazu cascades in golden mist",
+      "side": "right",
+      "ground": "dry forest path"
+    },
+    "goreme-balloons": {
+      "scene": "Cappadocia Goreme fairy chimneys and little cave homes at sunrise, many patterned pastel hot air balloons floating at varied distances",
+      "side": "right",
+      "ground": "flat sandstone viewing terrace"
+    },
+    "goreme-pottery": {
+      "scene": "Goreme cave houses hewn in pointed tuff spires and a shaded pottery courtyard with terracotta jars drying in hot afternoon light, grapevine overhead",
+      "side": "left",
+      "ground": "sun warmed paving"
+    },
+    "banff-canoe": {
+      "scene": "Lake Louise in Banff, turquoise glacial lake and one vermilion canoe, distant ice and jagged mountains, crisp summer morning, wildflowers",
+      "side": "left",
+      "ground": "cedar pier boards"
+    },
+    "banff-snow": {
+      "scene": "Lake Louise in winter after snowfall, tiny distant ice skaters on the frozen blue lake and fir branches laden with powder, rose alpenglow",
+      "side": "right",
+      "ground": "snowy bank"
+    },
+    "namib-dune": {
+      "scene": "Sossusvlei Namibia, giant red dune with a razor sharp winding crest under a deep turquoise sky, two distant oryx",
+      "side": "right",
+      "ground": "flat sand with little wind ripples"
+    },
+    "namib-trees": {
+      "scene": "Deadvlei in Sossusvlei, dramatic sculptural bare camel thorn trees casting long violet shadows across pale cracked clay under towering orange dunes",
+      "side": "left",
+      "ground": "level ivory clay pan"
+    },
+    "venice-canal-encounter": {
+      "scene": "Venice Rialto bridge and bustling Grand Canal behind a black gondola moored by a low stone quay. On the right, a smiling middle aged Venetian gondolier with a straw hat and a striped shirt, kneeling in the boat, raising one open hand to wave down towards the empty quay on the left. His face and waving hand are just above center height. A broad empty stone landing in the foreground stretches all the way to his boat",
+      "side": "left",
+      "ground": "pale stone quay"
+    },
+    "santorini-roofs-encounter": {
+      "scene": "Sunlit Oia, iconic whitewashed arches with blue domed churches and brilliant sea, magenta bougainvillea. One small shaggy cinnamon and white Greek village puppy (only a sixth of picture height) on the white terrace, front paws lowered to the floor, rear up in a joyful play bow, cheeky tilted face looking toward the EMPTY terrace on right. Puppy is just left of center with front paws 70% down the picture, tail wagging",
+      "side": "right",
+      "ground": "whitewashed terrace"
+    },
+    "iguazu-mist-encounter": {
+      "scene": "A tropical rainforest clearing with an enormous scarlet bromeliad on left, glimpses of distant Iguazu Falls in spray, warm shafts of sun through dense emerald leaves. One vivid open-winged iridescent blue morpho butterfly, large enough to see clearly but only 9 percent of image width, HOVERING JUST ABOVE the trail in the lower middle, centered at 57% from left and 66% down from top, wings tilted to the right",
+      "side": "right",
+      "ground": "dry sandy forest path"
+    },
+    "goreme-pottery-encounter": {
+      "scene": "In a sunlit Goreme courtyard among distant Cappadocia fairy chimneys, an old Anatolian potter with rolled sleeves smiles and leans over a low wheel on the left, presenting a tiny NEWLY THROWN EMPTY terracotta water bowl on the warm level flagstones near the bottom center, with his hand beside it; his gaze on the open pavement to the right. A few ochre pots and dappled vines, an intimate candid encounter",
+      "side": "right",
+      "ground": "level stone pavement"
+    },
+    "banff-canoe-encounter": {
+      "scene": "Lake Louise turquoise water, red canoe, Victoria glacier and tall pines. Viewed along a broad wooden pier. One delightful striped local chipmunk, distinct but tiny (about 11 percent of image height), sitting alert with a pine cone between its forepaws, on the planks at x 46 percent and y 72 percent, turning toward the open sunlit planks to the left. Keep entire lower third as planks",
+      "side": "left",
+      "ground": "timber pier"
+    }
+  }
+}

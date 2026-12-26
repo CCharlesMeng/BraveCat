@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { selectTripContent } from './index'
+import { restoreSelectedPostcard, selectTripContent } from './index'
+import { resolvePostcardComposition } from '../postcards'
 import type { AssetCatalog } from '../assets'
 import type { Itinerary } from '../itinerary'
 
@@ -60,6 +61,36 @@ const catalog: AssetCatalog = {
 }
 
 describe('Selection', () => {
+  it.each([true, false])('锁定信纸左右位置，换版后仍沿用存档值 %s', noteOnLeft => {
+    const custom = structuredClone(catalog)
+    const slot = custom.destinations[0].sceneVariants[0].compositionSlot
+    slot.noteAtTop = true
+    slot.noteOnLeft = noteOnLeft
+    const selected = restoreSelectedPostcard({
+      sceneVariantId: 'paris-day', portraitId: 'my-cat', note: '风很轻。', pose: 'gaze',
+    }, 'cat-1', custom)
+    const stored = JSON.parse(JSON.stringify(selected))
+    const restored = restoreSelectedPostcard(stored, 'cat-1', catalog)!
+    expect(resolvePostcardComposition(catalog, {
+      ...restored, id: 'card', tripId: 'trip', destinationId: 'paris', revealAt: 0, isRead: false,
+    })).toMatchObject({ noteAtTop: true, noteOnLeft })
+    stored.recipe.composition.noteOnLeft = 'false'
+    expect(restoreSelectedPostcard(stored, 'cat-1', catalog)).toBeUndefined()
+  })
+
+  it('旧式六姿势记录可迁移，缺少对应姿势的旧记录不替换动作也不打断恢复', () => {
+    const legacy = {
+      sceneVariantId: 'paris-day',
+      portraitId: 'my-cat',
+      note: '人，风从河面过来了。',
+      pose: 'gaze',
+    }
+    const restored = restoreSelectedPostcard(legacy, 'cat-1', catalog)
+    expect(restored?.recipe.layers[1].src).toBe('/portraits/gaze.png')
+    expect(restored?.recipe.copy.text).toBe(legacy.note)
+    expect(restoreSelectedPostcard({ ...legacy, pose: 'reach' }, 'cat-1', catalog)).toBeUndefined()
+  })
+
   it('只从旅行目的地的素材中选取场景、姿势和文案', () => {
     const itinerary: Itinerary = {
       destinationId: 'paris',
@@ -270,7 +301,7 @@ describe('Selection', () => {
     expect(content.postcards[0].recipe.copy.id).toBe('postcard-note-2')
   })
 
-  it('小铃铛的概率增量可以把边界随机值选到旅伴场景', () => {
+  it('旅伴首张的抽取边界为 10%，小铃铛可把边界提高到 20%', () => {
     const companionCatalog: AssetCatalog = {
       ...catalog,
       sceneRevisions: {
@@ -298,7 +329,7 @@ describe('Selection', () => {
       isDetour: false,
     }
 
-    const content = selectTripContent({
+    const firstScene = (chance: number, bonus: number) => selectTripContent({
       itinerary,
       travelerCatId: 'cat-1',
       portraitId: 'my-cat',
@@ -306,12 +337,15 @@ describe('Selection', () => {
       packEffects: {
         travelDurationMultiplier: 1,
         secondPostcardChanceBonus: 0,
-        companionChanceBonus: 0.1,
+        companionChanceBonus: bonus,
         poseWeights: {},
         copyTagWeights: {},
       },
-    }, randomFrom(0.15, 0, 0, 0))
+    }, randomFrom(chance, 0, 0, 0)).postcards[0].recipe.scene.id
 
-    expect(content.postcards[0].recipe.scene.id).toBe('paris-companion')
+    expect(firstScene(0.0999, 0)).toBe('paris-companion')
+    expect(firstScene(0.1, 0)).toBe('paris-day')
+    expect(firstScene(0.1999, 0.1)).toBe('paris-companion')
+    expect(firstScene(0.2, 0.1)).toBe('paris-day')
   })
 })

@@ -1,0 +1,220 @@
+{
+  "template": "Use case: illustration-story. A single full-bleed horizontal 4:3 travel game background illustration, 1200x900. Exquisite plein air watercolor on warm cold-pressed paper, fine colored pencil details, broken edges, clear luminous pigment, soft dappled shadows, airy atmospheric perspective. A lyrical, tactile sketchbook painting with confident expressive linework, lively tiny details and depth. Very low knee-height view. {scene}. Composition constraint: in the bottom quarter across the {side} half paint an unoccupied wide flat sunlit foreground {ground} surface with gentle grounding details only, space to later composite a small pet standing there. No cat, no main character, no text or lettering or signatures or graphic borders. Original view, no film stills or franchise designs.",
+  "scenes": {
+    "daguan-petals": {
+      "scene": "A hidden path by a brook in Beijing Grand View Garden, a small bamboo flower basket holding fallen pink petals next to a slender garden hoe on the far right, arched bridge and peach trees shedding petals, Chinese garden at spring twilight",
+      "side": "left",
+      "ground": "pale stone path"
+    },
+    "daguan-bamboo": {
+      "scene": "Beijing Grand View Garden, the view from inside a moon gate onto a cool Qing dynasty scholar courtyard with arching green bamboo, blue tile eaves and gauzy curtains, rain has just stopped",
+      "side": "right",
+      "ground": "sheltered brick threshold"
+    },
+    "huaguo-waterfall": {
+      "scene": "Mount Huaguo in Lianyungang, a rocky grotto veiled by a silver waterfall, peaches hanging overhead and one tiny macaque high on a branch across the pool, dawn light",
+      "side": "right",
+      "ground": "wide dry rock"
+    },
+    "huaguo-cloud": {
+      "scene": "High on Mount Huaguo a wind-bent pine and a path of steps leading into a sea of clouds with a single curled golden cloud touched by sunrise, distant temple roofs",
+      "side": "left",
+      "ground": "level granite path"
+    },
+    "oxford-tea": {
+      "scene": "A wildly long outdoor afternoon tea table under a twisted English oak by an Oxford college, mismatched floral china and an hourglass, empty seats, a maze of rose hedges beyond, warm light",
+      "side": "left",
+      "ground": "garden flagstones"
+    },
+    "oxford-door": {
+      "scene": "From tiny grass height in an Oxford walled garden, an impossibly small blue door with a keyhole among tangled rose stems at left, an ornate brass key on a fallen leaf, bellflowers and giant daisies",
+      "side": "right",
+      "ground": "soft moss"
+    },
+    "mancha-wind": {
+      "scene": "The windmills on Consuegra ridge La Mancha, Spain, seen through two oat stalks, linen sails and towering cumulus, pale gold wheat and cornflowers",
+      "side": "right",
+      "ground": "dusty path"
+    },
+    "mancha-shadow": {
+      "scene": "Beside a white windmill at Consuegra, immense cross-shaped sail shadow like a giant on a stucco wall, empty leather saddle on distant fence, purple evening over plains",
+      "side": "left",
+      "ground": "flat courtyard earth"
+    },
+    "avonlea-gables": {
+      "scene": "Cavendish Prince Edward Island, a white clapboard farmhouse with green gables and flowering apple trees, lupins and a red dirt lane in late spring",
+      "side": "left",
+      "ground": "red earth lane"
+    },
+    "avonlea-lane": {
+      "scene": "Prince Edward Island farm lane lined with a tunnel of white apple blossom, weathered fence, straw hat with a trailing ribbon on a post, distant horse buggy",
+      "side": "right",
+      "ground": "rosy dirt road"
+    },
+    "notredame-bells": {
+      "scene": "From inside an old Paris cathedral belfry, one large bronze bell to the right suspended among oak beams, rooftops and river Seine through tall arches, pigeons departing at golden hour",
+      "side": "left",
+      "ground": "plank floor"
+    },
+    "notredame-river": {
+      "scene": "Notre Dame de Paris cathedral twin west towers against lavender sky seen from Seine quayside bookstalls, books with blank covers, tiny barge and golden window reflections",
+      "side": "right",
+      "ground": "broad stone pavement"
+    },
+    "roma-steps": {
+      "scene": "An empty corner of Rome Spanish Steps lined with pink azaleas, terracotta houses and Trinita dei Monti church high above, small paper cup of gelato on a far left step, breezy midday",
+      "side": "right",
+      "ground": "broad travertine landing"
+    },
+    "roma-scooter": {
+      "scene": "A single mint green vintage scooter with a basket of daisies parked on the right in a quiet cobbled Roman lane near Piazza di Spagna, creamy laundry swaying, late sun",
+      "side": "left",
+      "ground": "level cobblestones"
+    },
+    "salzburg-garden": {
+      "scene": "Formal Mirabell Gardens in Salzburg, red and gold flower parterres by stone stairs, Pegasus fountain in middle distance, Hohensalzburg fortress high above the town, joyous morning",
+      "side": "left",
+      "ground": "stone landing"
+    },
+    "salzburg-meadow": {
+      "scene": "A Salzburg alpine meadow high above the distant domes, white edelweiss and buttercups bent by the wind. A wooden acoustic guitar leans against a rustic bench on the left, huge soaring summer clouds",
+      "side": "right",
+      "ground": "grass path"
+    },
+    "vienna-wheel": {
+      "scene": "Historic red Vienna Prater ferris wheel seen through leafy chestnuts in rosy evening, little string lights, two bicycles leaning together on a fence",
+      "side": "right",
+      "ground": "park path"
+    },
+    "vienna-vinyl": {
+      "scene": "Inside a small Viennese record shop at last light, vinyl record turning on a wooden player on right, two headsets, the soft reflection of a passing red tram in the window",
+      "side": "left",
+      "ground": "broad oak counter"
+    },
+    "hongkong-flask": {
+      "scene": "1960s Hong Kong tenement at blue hour, view from a spacious patterned tile landing toward a stair lane and a steaming wonton stall, a floral enamel food flask at far left, jade green wooden shutters and ruby glow",
+      "side": "right",
+      "ground": "mosaic tile floor"
+    },
+    "hongkong-rain": {
+      "scene": "Rain dripping from striped awning along an old Hong Kong lane, two bamboo-handled umbrellas propped by a mint doorway on the right, soft amber window light and long crimson pavement reflections",
+      "side": "left",
+      "ground": "dry terrazzo doorstep"
+    },
+    "casablanca-piano": {
+      "scene": "1930s cafe in Casablanca, looking through a Moorish arch and palm shadows to a small upright piano with an empty stool and two demitasse cups, honey shafts of light and a slow ceiling fan",
+      "side": "left",
+      "ground": "blue patterned tile floor"
+    },
+    "casablanca-flight": {
+      "scene": "Edge of an old Casablanca aerodrome at violet dawn, beyond a cafe terrace a twin-prop silver 1940s airliner in lifting sea mist, a small leather suitcase on the far left, no markings",
+      "side": "right",
+      "ground": "limestone terrace"
+    },
+    "paris-cafe": {
+      "scene": "Montmartre Paris red awning corner cafe, a small creme brulee with teaspoon on a zinc table in middle ground, pale green chairs, steep street and white basilica beyond",
+      "side": "right",
+      "ground": "sidewalk"
+    },
+    "paris-photos": {
+      "scene": "An old analog photo booth behind a burgundy curtain in a sunlit Paris arcade opening onto the steps of Montmartre, a curled photo strip of tiny abstract silhouettes on the far right, climbing ivy",
+      "side": "left",
+      "ground": "mosaic pavement"
+    },
+    "shonan-train": {
+      "scene": "Kamakura Shonan viewed from a flower lined high garden above the coast, a green and cream local electric train curving around the sparkling blue ocean, surf and tiny sailboats; oblique elevated panorama",
+      "side": "left",
+      "ground": "garden path"
+    },
+    "shonan-ball": {
+      "scene": "An empty outdoor basketball half court above the sandy Shonan shore at Kamakura, an orange basketball caught against the fence at left, hoop with windblown net and peach sunset breaking through clouds",
+      "side": "right",
+      "ground": "worn pastel court"
+    },
+    "suwa-sky": {
+      "scene": "Lake Suwa seen from a hilltop pear orchard between dark branches. Lights twinkling around the lakeshore at cobalt twilight, a single pale coral comet with one delicate tail in the wide sky",
+      "side": "right",
+      "ground": "broad grassy hilltop"
+    },
+    "suwa-cord": {
+      "scene": "On Lake Suwa shore a tiny outdoor craft stand with multicolored Japanese braided silk cords and a wooden braiding loom at right, red thread blowing, lake beyond and a swan boat in hazy dawn",
+      "side": "left",
+      "ground": "lakefront promenade"
+    },
+    "sayama-acorns": {
+      "scene": "Sayama hills near Tokyo, a trail of acorns and leaves leading into a tiny arch of tangled forest hedge on the left, big camphor trees and honey sunbeams, magical summer afternoon",
+      "side": "right",
+      "ground": "woodland path"
+    },
+    "sayama-shelter": {
+      "scene": "A small open empty wooden rural bus shelter on the right in the Sayama hills, seen from the bench looking out past a huge green taro leaf dripping with summer rain toward flooded rice fields and distant amber lamps",
+      "side": "left",
+      "ground": "sheltered wooden floor"
+    },
+    "yakushima-cedar": {
+      "scene": "Deep primeval Yakushima forest, ancient colossal split cedar trunk with a tiny fern growing from its scar, turquoise mist and tiny white shafts of sunlight, extremely lush emerald moss",
+      "side": "left",
+      "ground": "flat mossy stone"
+    },
+    "yakushima-pool": {
+      "scene": "A crystal clear stream across polished white granite in Yakushima, one tiny wild sika deer far beyond on the opposite bank among mosses and rhododendrons, dancing light in the shallows",
+      "side": "right",
+      "ground": "wide dry granite bank"
+    },
+    "iwafune-snow": {
+      "scene": "Iwafune station in rural Tochigi, quiet snow blowing past an empty platform bench, warm squares of an approaching local train across the tracks at left, glowing clock without numerals, winter dusk",
+      "side": "right",
+      "ground": "sheltered platform tiles far from edge"
+    },
+    "iwafune-blossom": {
+      "scene": "A single huge cherry tree on the edge of rice fields near Iwafune at dawn, petals floating like snow, a small local train crossing far away, a folded pale blue envelope under a pebble at right",
+      "side": "left",
+      "ground": "earth path"
+    },
+    "uji-brass": {
+      "scene": "Kyoto Uji riverside stone steps, a gleaming brass euphonium nestled safely in an open dark case at right, old wooden bridge in middle distance, reflections of soft sunset light",
+      "side": "left",
+      "ground": "broad step landing"
+    },
+    "uji-hill": {
+      "scene": "View from the wooded Daikichiyama lookout above Uji town after sunset, two brass instrument cases resting by the railing on left, small city lamps like scattered notes, first stars above hazy hills",
+      "side": "right",
+      "ground": "wooden viewing deck"
+    },
+    "huaguo-waterfall-encounter": {
+      "scene": "Sunlight through the mist of Mount Huaguo waterfall in front of a cave and small turquoise pool, ripe peaches on high boughs. A single juvenile golden brown macaque on a mossy rock at mid left across the brook, looking down and to the right and raising one hand in a shy wave, about one fifth of picture height. Broad flat warm foreground rock, dry on right, distant temple",
+      "side": "right",
+      "ground": "broad flat rock"
+    },
+    "oxford-tea-encounter": {
+      "scene": "An eccentric long English garden tea party under an ancient oak at an Oxford college, rose hedges and many empty mismatched chairs and pastel teapots, one ordinary wild brown rabbit with one ear cocked and one ear down sitting under the nearest chair near the middle of the image, looking out toward the open lawn on left, nose twitching, a few fallen flower petals. Rabbit feet 72% from top and natural tiny scale",
+      "side": "left",
+      "ground": "flat garden path"
+    },
+    "hongkong-flask-encounter": {
+      "scene": "1960s Hong Kong at twilight, old jade shutters, a steep alley in the distance, vapor and gold light. A gentle middle aged Cantonese woman running a tiny noodle stall on left, white apron and rolled sleeves, bending to set a little blue saucer of water on the ground just left of center and looking at empty pavement to right. A floral enamel food flask on a stool beside her, patterned tiles glistening, cinematic but new angle",
+      "side": "right",
+      "ground": "dry terrazzo pavement"
+    },
+    "paris-cafe-encounter": {
+      "scene": "Outside a Paris Montmartre cafe with a scarlet awning and ivory basilica along the sloping street in the distance. A young Parisian waiter in an apron on the RIGHT crouches to place a folded striped linen napkin on the ground, smiling down at the empty cobbles on the left. A little tray with two coffee cups on an iron bistro table. Morning sun",
+      "side": "left",
+      "ground": "pale sidewalk"
+    },
+    "shonan-ball-encounter": {
+      "scene": "Sunset on the empty open air basketball court above Shonan beach in Kamakura. A single smiling young adult woman local basketball player wearing unbranded sea blue athletic shirt and shorts on the left, crouching on one knee and gently rolling an orange basketball with one hand along the court toward the empty foreground on right. Ball fully visible near center x 48 percent, bottom of ball y 72 percent, hand releasing it. Weathered hoop, palm fronds and the ocean",
+      "side": "right",
+      "ground": "smooth pastel court"
+    },
+    "yakushima-pool-encounter": {
+      "scene": "A clear turquoise stream in Yakushima virgin forest, towering cedars, lush moss, ferns, ripples and sunbeams. A spotted sika fawn (a quarter of the image height) at middle right lowering its head to drink at the far end of a shallow still pool. Its nose points diagonally down toward the left and its reflection; broad flat pale granite in the foreground with dry rock on left, low camera looking across the stream",
+      "side": "left",
+      "ground": "dry granite shelf"
+    },
+    "uji-brass-encounter": {
+      "scene": "On the stone riverbank in Uji Kyoto beneath an old bridge at sunset, a local adult Japanese brass musician with short hair in a loose ivory shirt and green trousers sits to the right on a low step, blowing gently into a small gleaming euphonium, looking down at the open space just to the left. Empty instrument case to their side, distant roof tiles, cormorants, amber river",
+      "side": "left",
+      "ground": "wide pale stone step"
+    }
+  }
+}

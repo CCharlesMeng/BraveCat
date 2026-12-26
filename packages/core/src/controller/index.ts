@@ -49,7 +49,7 @@ import type {
   SaveStore,
   SaveStoreOptions,
 } from '../save'
-import { selectTripContent } from '../selection'
+import { selectTripContent, type PostcardHistory, type PostcardRecipe } from '../selection'
 import {
   beginPurchaseChoice,
   confirmPurchasedItemInPack,
@@ -66,6 +66,29 @@ import {
 
 const HOME_TRAVEL_STATE = { kind: 'home' } as const satisfies TravelState
 const POSTCARD_VARIETY_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1_000
+
+const postcardHistoryForDeparture = (game: GameState, now: number): PostcardHistory => {
+  // 只在锁定出发行程时读相册，不为每次主循环推进重建历史。
+  const departing = Object.values(game.travelByCat).some(travel => (
+    travel?.kind === 'waiting' && travel.schedule.departsAt <= now
+  ))
+  if (!departing) return {}
+
+  const recentPostcardRecipes: PostcardRecipe[] = []
+  const earlierCopyByScene = new Map<string, string>()
+  // 离线补收多只猫的来信时，相册追加顺序可能与实际寄达顺序不同。
+  const received = game.postcards.received
+    .filter(({ revealAt }) => revealAt <= now)
+    .sort((a, b) => a.revealAt - b.revealAt)
+  for (const { revealAt, recipe } of received) {
+    if (now - revealAt < POSTCARD_VARIETY_COOLDOWN_MS) {
+      recentPostcardRecipes.push(recipe)
+    } else {
+      earlierCopyByScene.set(recipe.scene.id, recipe.copy.id)
+    }
+  }
+  return { recentPostcardRecipes, earlierCopyByScene }
+}
 
 export const DEFAULT_PACK_CAPACITY = 3
 
@@ -261,11 +284,7 @@ export const createGameController = (
     nextEconomy: GameState['economy'],
     now: number,
   ): GameState => {
-    const recentPostcardRecipes = current.postcards.received
-      .filter(({ revealAt }) => (
-        revealAt <= now && now - revealAt < POSTCARD_VARIETY_COOLDOWN_MS
-      ))
-      .map(({ recipe }) => recipe)
+    const postcardHistory = postcardHistoryForDeparture(current, now)
     const travelByCat = { ...current.travelByCat }
     for (const cat of [...current.cats].sort((a, b) => a.id.localeCompare(b.id, 'en'))) {
       const currentTravel = current.travelByCat[cat.id] ?? HOME_TRAVEL_STATE
@@ -281,7 +300,7 @@ export const createGameController = (
               kind === 'wish' && wishDestinationId
             ),
           )?.wishDestinationId,
-          recentPostcardRecipes,
+          ...postcardHistory,
           travelerName: cat.name,
           storyContext: options.storiesEnabled ? {
             completedStoryIds: current.stories.collections.filter((entry) => entry.acts.length === 4).map((entry) => entry.storyId),

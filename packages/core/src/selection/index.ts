@@ -1,6 +1,7 @@
 import {
   isPortraitPose,
   type AssetCatalog,
+  type PostcardInteraction,
   type Portrait,
   type PortraitPose,
   type SceneVariant,
@@ -36,6 +37,8 @@ export interface PostcardRecipe {
     readonly y: number
     readonly scale: number
     readonly flip: boolean
+    readonly noteAtTop?: boolean
+    readonly noteOnLeft?: boolean
   }
   readonly pose: PortraitPose
   readonly layers: readonly [
@@ -56,18 +59,26 @@ export interface PostcardRecipe {
   }
 }
 
-export interface SelectionRequest {
+export interface PostcardHistory {
+  /** 近期来信用于场景和文案去重，按收信顺序排列。 */
+  recentPostcardRecipes?: readonly Pick<PostcardRecipe, 'scene' | 'copy'>[]
+  /** 更早的来信只用于双互动场景轮换，不参与近期去重。 */
+  earlierCopyByScene?: ReadonlyMap<SceneVariantId, string>
+}
+
+export interface SelectionRequest extends PostcardHistory {
   itinerary: Itinerary
   travelerCatId: CatId
   portraitId: PortraitId
   catalog: AssetCatalog
-  recentPostcardRecipes?: readonly Pick<PostcardRecipe, 'scene' | 'copy'>[]
   packEffects?: PackEffects
 }
 
 export interface SelectedPostcard {
   readonly recipe: PostcardRecipe
 }
+
+type ResolvedInteraction = PostcardInteraction & { src: string }
 
 interface RecipeSnapshotSource {
   travelerCatId: CatId
@@ -78,12 +89,17 @@ interface RecipeSnapshotSource {
   pose: PortraitPose
   copyId: string
   copyText: string
+  interaction?: ResolvedInteraction
 }
 
 const createPostcardRecipe = (
   source: RecipeSnapshotSource,
 ): PostcardRecipe => {
-  const portraitSrc = source.portrait.poses[source.pose]
+  const slot = source.scene.compositionSlot
+  const placement = source.interaction ?? slot
+  const noteAtTop = placement.noteAtTop ?? slot.noteAtTop
+  const noteOnLeft = placement.noteOnLeft ?? slot.noteOnLeft
+  const portraitSrc = source.interaction?.src ?? source.portrait.poses[source.pose]
   if (!portraitSrc) {
     throw new RangeError(
       `形象 ${source.portrait.id} 缺少 ${source.pose} 姿势文件`,
@@ -102,18 +118,20 @@ const createPostcardRecipe = (
       setRevision: source.portraitSetRevision,
     },
     composition: {
-      id: `${source.scene.id}--default`,
-      x: source.scene.compositionSlot.x,
-      y: source.scene.compositionSlot.y,
-      scale: source.scene.compositionSlot.scale,
-      flip: source.scene.compositionSlot.flip,
+      id: `${source.scene.id}--${source.interaction?.action ?? 'default'}`,
+      x: placement.x,
+      y: placement.y,
+      scale: placement.scale,
+      flip: placement.flip,
+      ...(noteAtTop !== undefined ? { noteAtTop } : {}),
+      ...(noteOnLeft !== undefined ? { noteOnLeft } : {}),
     },
     pose: source.pose,
     layers: [
       {
         id: 'scene',
         kind: 'scene',
-        src: source.scene.imageSrc,
+        src: source.interaction?.imageSrc ?? source.scene.imageSrc,
       },
       {
         id: 'portrait',
@@ -151,6 +169,10 @@ export const isPostcardRecipe = (
     || typeof value.composition.y !== 'number'
     || typeof value.composition.scale !== 'number'
     || typeof value.composition.flip !== 'boolean'
+    || (value.composition.noteAtTop !== undefined
+      && typeof value.composition.noteAtTop !== 'boolean')
+    || (value.composition.noteOnLeft !== undefined
+      && typeof value.composition.noteOnLeft !== 'boolean')
     || !isPortraitPose(value.pose)
     || !Array.isArray(value.layers)
     || value.layers.length !== 2
@@ -218,6 +240,7 @@ export const restoreSelectedPostcard = (
     !scene
     || !sceneRevision
     || !portrait
+    || !portrait.poses[value.pose]
     || !portraitSetRevision
   ) return undefined
 
@@ -328,7 +351,12 @@ const selectScenePool = (
 interface PostcardSource {
   scene: SceneVariant
   note: string
-  noteIndex: number
+  copyId: string
+  interaction?: ResolvedInteraction
+}
+
+interface NoteChoice extends Omit<PostcardSource, 'scene'> {
+  tags: readonly string[]
 }
 
 const copyWeightFor = (
@@ -346,19 +374,27 @@ const postcardSourceKey = (
 
 const selectPostcardSource = (
   destination: AssetCatalog['destinations'][number],
-  notes: readonly string[],
+  portrait: Portrait,
+  lastCopyFor: (scene: SceneVariant) => string | undefined,
+  commonNotes: readonly NoteChoice[],
+  tripSceneIds: ReadonlySet<string>,
   usedSceneIds: ReadonlySet<string>,
   usedCopyIds: ReadonlySet<string>,
   usedSourceKeys: ReadonlySet<string>,
   random: RandomSource,
   effects: PackEffects,
-  noteTags: readonly (readonly string[])[],
 ): PostcardSource => {
-  const scenePool = selectScenePool(
+  const pool = selectScenePool(
     destination,
     random,
     effects.companionChanceBonus,
   )
+  // 近期来信可能已覆盖所有候选，仍优先让本趟的两张明信片各有一景。
+  const remaining = pool.filter(({ id }) => !tripSceneIds.has(id))
+  // 抽中类别的场景在本趟用完后，再从目的地的另一类补选。
+  const unusedScenes = remaining.length ? remaining
+    : destination.sceneVariants.filter(({ id }) => !tripSceneIds.has(id))
+  const scenePool = unusedScenes.length ? unusedScenes : pool
   const { value: scene } = selectWeighted(
     scenePool,
     ({ compositionSlot }) => (
@@ -367,36 +403,53 @@ const selectPostcardSource = (
     random,
     `目的地没有场景变体：${destination.id}`,
   )
-  const noteChoices = notes.map((note, index) => ({
-    note,
-    tags: noteTags[index] ?? [],
-  }))
-  const {
-    value: { note },
-    index: noteIndex,
-  } = selectWeighted(
-    noteChoices,
+  const notesFor = (candidate: SceneVariant): readonly NoteChoice[] => {
+    const { id, note, interaction, revisit, foodPostscript } = candidate
+    if (note === undefined) return commonNotes
+    const copyId = `scene-note:${id}`
+    let choice: NoteChoice = { note, copyId, tags: [] }
+    // 上次收到首套互动时选第二套。没有第二套的场景沿用原画及其专属来信。
+    const next = interaction && lastCopyFor(candidate) === `${copyId}:${interaction.action}`
+      ? revisit
+      : interaction
+    const src = next && portrait.postcardActions?.[next.action]
+    if (next && src) {
+      choice = {
+        note: next.note, copyId: `${copyId}:${next.action}`, tags: [],
+        interaction: { ...next, src },
+      }
+    }
+    if (!foodPostscript || !commonNotes.length) return [choice]
+    // 老地标仍按原文案池的标签抽取，重选时各景的总权重也保持一致。
+    // 小鱼饼可给重游或原画来信加短句，保留用于轮换的 copyId。
+    const foodNote = choice.note + foodPostscript
+    const addFood = (!choice.interaction || next === revisit) && effects.copyTagWeights.food > 1
+      && [...renderPostcardNote(foodNote, destination.name)].length <= 45
+    return commonNotes.map(({ tags }) => ({
+      ...choice,
+      tags,
+      note: addFood && tags.includes('food') ? foodNote : choice.note,
+    }))
+  }
+  const { value: choice } = selectWeighted(
+    notesFor(scene),
     ({ tags }) => copyWeightFor(tags, effects.copyTagWeights),
     random,
     '明信片文案库不能为空',
   )
-  const copyId = `postcard-note-${noteIndex + 1}`
-  const sourceKey = postcardSourceKey(scene.id, copyId)
+  const sourceKey = postcardSourceKey(scene.id, choice.copyId)
   if (
     !usedSceneIds.has(scene.id)
-    && !usedCopyIds.has(copyId)
+    && !usedCopyIds.has(choice.copyId)
     && !usedSourceKeys.has(sourceKey)
   ) {
-    return { scene, note, noteIndex }
+    return { scene, ...choice }
   }
 
   const candidates = scenePool.flatMap((candidateScene) => (
-    notes.map((candidateNote, candidateNoteIndex) => ({
+    notesFor(candidateScene).map((choice) => ({
       scene: candidateScene,
-      note: candidateNote,
-      noteIndex: candidateNoteIndex,
-      noteTags: noteTags[candidateNoteIndex] ?? [],
-      copyId: `postcard-note-${candidateNoteIndex + 1}`,
+      ...choice,
     }))
   ))
   const unusedSources = candidates.filter(({ scene, copyId: candidateCopyId }) => (
@@ -411,9 +464,9 @@ const selectPostcardSource = (
       : unusedSources.length > 0
         ? unusedSources
         : candidates,
-    ({ scene: candidateScene, noteTags: candidateNoteTags }) => (
+    ({ scene: candidateScene, tags }) => (
       (effects.poseWeights[candidateScene.compositionSlot.pose] ?? 1)
-      * copyWeightFor(candidateNoteTags, effects.copyTagWeights)
+      * copyWeightFor(tags, effects.copyTagWeights)
     ),
     random,
     `目的地没有场景变体：${destination.id}`,
@@ -450,11 +503,19 @@ const selectSouvenirIds = (
 
 export const selectTripContent: ContentSelector = (request, random) => {
   const effects = request.packEffects ?? EMPTY_PACK_EFFECTS
-  const noteTags = request.catalog.copy.postcardNoteTags
-    ?? request.catalog.copy.postcardNotes.map(() => [])
-  const usedSceneIds = new Set(
-    request.recentPostcardRecipes?.map(({ scene }) => scene.id) ?? [],
+  const tripSceneIds = new Set<string>()
+  const commonNotes = request.catalog.copy.postcardNotes.map((note, index) => ({
+    note,
+    copyId: `postcard-note-${index + 1}`,
+    tags: request.catalog.copy.postcardNoteTags?.[index] ?? [],
+  }))
+  const lastCopyByScene = new Map(
+    request.recentPostcardRecipes?.map(({ scene, copy }) => [scene.id, copy.id] as const),
   )
+  const lastCopyFor = ({ id }: SceneVariant) => (
+    lastCopyByScene.get(id) ?? request.earlierCopyByScene?.get(id)
+  )
+  const usedSceneIds = new Set(lastCopyByScene.keys())
   const usedCopyIds = new Set(
     request.recentPostcardRecipes?.map(({ copy }) => copy.id) ?? [],
   )
@@ -471,26 +532,29 @@ export const selectTripContent: ContentSelector = (request, random) => {
       throw new RangeError(`素材目录缺少目的地：${slot.destinationId}`)
     }
 
-    const { scene, note, noteIndex } = selectPostcardSource(
-      destination,
-      request.catalog.copy.postcardNotes,
-      usedSceneIds,
-      usedCopyIds,
-      usedSourceKeys,
-      random,
-      effects,
-      noteTags,
-    )
-    const copyId = `postcard-note-${noteIndex + 1}`
-    usedSceneIds.add(scene.id)
-    usedCopyIds.add(copyId)
-    usedSourceKeys.add(postcardSourceKey(scene.id, copyId))
     const portrait = request.catalog.portraits.find(
       ({ id }) => id === request.portraitId,
     )
     if (!portrait) {
       throw new RangeError(`素材目录缺少形象：${request.portraitId}`)
     }
+    const { scene, note, copyId, interaction } = selectPostcardSource(
+      destination,
+      portrait,
+      lastCopyFor,
+      commonNotes,
+      tripSceneIds,
+      usedSceneIds,
+      usedCopyIds,
+      usedSourceKeys,
+      random,
+      effects,
+    )
+    tripSceneIds.add(scene.id)
+    if (scene.interaction) lastCopyByScene.set(scene.id, copyId)
+    usedSceneIds.add(scene.id)
+    usedCopyIds.add(copyId)
+    usedSourceKeys.add(postcardSourceKey(scene.id, copyId))
     const portraitSetRevision = request.catalog
       .portraitSetRevisions[request.portraitId]
     if (!portraitSetRevision) {
@@ -509,7 +573,8 @@ export const selectTripContent: ContentSelector = (request, random) => {
         portrait,
         portraitSetRevision,
         pose: scene.compositionSlot.pose,
-        copyId: `postcard-note-${noteIndex + 1}`,
+        interaction,
+        copyId,
         copyText: renderPostcardNote(note, destination.name),
       }),
     }

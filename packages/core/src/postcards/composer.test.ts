@@ -3,6 +3,7 @@ import {
   calculatePortraitPlacement,
   findPixelBounds,
   postcardFileName,
+  renderPostcardCanvas,
   shareOrDownloadPostcard,
   type PostcardShareDependencies,
 } from './composer'
@@ -78,6 +79,89 @@ describe('Postcard compositor', () => {
     expect(placement.anchorY).toBe(720)
     expect(placement.y + (164 + 796) * (270 / 796)).toBeCloseTo(720)
     expect(placement.supportWidth).toBeCloseTo(305 * (270 / 796))
+  })
+
+  describe('旅行明信片光影与信纸位置', () => {
+    const renderCard = async (
+      src: string,
+      limitation?: 'read' | 'offscreen',
+      message?: { noteAtTop?: boolean, noteOnLeft?: boolean },
+    ) => {
+      const gradient = () => ({ addColorStop: vi.fn() })
+      const layer = {
+        drawImage: vi.fn(), fillRect: vi.fn(), globalCompositeOperation: 'source-over',
+        getImageData: () => ({ data: createPixels(10, 10, [[4, 0], [1, 8], [8, 9]]) }),
+        createLinearGradient: gradient,
+      }
+      const scratch = { getContext: () => layer } as unknown as HTMLCanvasElement
+      const scene = {
+        save: vi.fn(), restore: vi.fn(), fillRect: vi.fn(),
+        roundRect: vi.fn(), stroke: vi.fn(), fillText: vi.fn(), arc: vi.fn(), rotate: vi.fn(),
+        drawImage: vi.fn((source: CanvasImageSource) => {
+          if (limitation === 'offscreen' && source === scratch) throw new Error('image required')
+        }),
+        translate: vi.fn(), scale: vi.fn(), beginPath: vi.fn(), ellipse: vi.fn(), fill: vi.fn(),
+        canvas: { width: 180 }, createLinearGradient: vi.fn(gradient),
+        createRadialGradient: vi.fn(gradient),
+        getImageData: vi.fn(() => {
+          if (limitation === 'read') throw new Error('read denied')
+          return { data: new Uint8ClampedArray([200, 150, 100, 255]) }
+        }),
+      }
+      const canvas = { getContext: () => scene } as unknown as HTMLCanvasElement
+      const portrait = { src: 'cat', width: 10, height: 10 } as HTMLImageElement
+      await renderPostcardCanvas(canvas, {
+        scene: { src }, note: '', postmarkDate: '',
+        ...message,
+        portrait: { src: 'cat', anchorX: 0.25, anchorY: 0.8, heightScale: 0.2, flip: true },
+      }, '', {
+        createCanvas: () => scratch,
+        loadImage: async path => path === 'cat' ? portrait : { ...portrait, src: path },
+      }, undefined, message ? 'postcard' : 'wall')
+      return { canvas, scene, layer, scratch, portrait }
+    }
+
+    it.each([
+      [{}, 602, 676],
+      [{ noteAtTop: true }, 38, 34],
+      [{ noteOnLeft: true }, 38, 676],
+      [{ noteAtTop: true, noteOnLeft: false }, 602, 34],
+    ] as const)('信纸默认自动选边，可单独指定左右位置 %o', async (message, x, y) => {
+      const { scene } = await renderCard('/postcards/landmarks/fuji-v3.webp', undefined, message)
+      expect(scene.roundRect).toHaveBeenCalledWith(x, y, 560, 190, 16)
+    })
+
+    it('墙图按缩放后的落脚点采色，仅着色猫层，投影跟随镜像和前后脚高度', async () => {
+      const { canvas, scene, layer, scratch } = await renderCard(
+        'https://cdn.example/postcards/rights-review/garden-v3.webp?rev=1',
+      )
+      expect([canvas.width, canvas.height]).toEqual([180, 135])
+      expect(scene.getImageData).toHaveBeenCalledWith(38, 106, 14, 4)
+      expect(layer.globalCompositeOperation).toBe('source-atop')
+      expect(layer.fillRect).toHaveBeenCalledOnce()
+      expect(scene.createLinearGradient).not.toHaveBeenCalled()
+      expect(scene.scale).toHaveBeenCalledWith(-18, 18)
+      expect(scene.translate).toHaveBeenCalledWith(-4, -1)
+      expect(scene.translate).toHaveBeenCalledWith(3, 0)
+      expect(scene.drawImage.mock.calls.at(-1)?.[0]).toBe(scratch)
+    })
+
+    it.each(['read', 'offscreen'] as const)(
+      '画布能力受限时保留原猫图和脚底投影 %s', async limitation => {
+        const { scene, portrait } = await renderCard('/postcards/landmarks/fuji-v3.webp', limitation)
+        expect(scene.createRadialGradient).toHaveBeenCalledOnce()
+        expect(scene.drawImage.mock.calls.at(-1)?.[0]).toBe(portrait)
+      },
+    )
+
+    it.each(['/postcards/landmarks/fuji.webp', '/scenes/garden-v3.webp'])(
+      '旧卡和其他目录沿用原合成方式 %s', async src => {
+        const { scene, portrait } = await renderCard(src)
+        expect(scene.getImageData).not.toHaveBeenCalled()
+        expect(scene.ellipse).toHaveBeenCalledOnce()
+        expect(scene.drawImage.mock.calls.at(-1)?.[0]).toBe(portrait)
+      },
+    )
   })
 
   it('生成适合下载且不含文件系统保留字符的文件名', () => {

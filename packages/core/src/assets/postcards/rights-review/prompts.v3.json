@@ -1,0 +1,186 @@
+{
+  "template": "Use case: illustration-story. Paint one new scene in the SAME SERIES as attached reference 1. Reference is the visual style master ONLY: match the quiet pale luminous vintage watercolor, exact restrained pigment strength, value range, low contrast, fine warm graphite lines and subtle velvety ivory paper throughout. Replace ALL its content, architecture and layout with the following scene, no Sydney elements. Horizontal full-bleed 4:3. {scene}. Knee-height view. Spacious composition, one precise intimate gesture, realistic relative sizes, distant scenery through layers of air. Leave the lower {side} clear of obstructions as a wide continuous level {ground} covering the bottom third of the painting. A pet will be added to that empty spot later; do NOT draw a cat, pet stand-in, shadow placeholder, marks or guide. Use soft diffuse light from upper left, soft contact shadows. Faded mineral hues, dusty slate blues, light moss, pale honey and soft burnt sienna. Avoid saturated bright colors, postcard borders, vignettes, lettering, pure whites, harsh outlines, deep blacks, 3D, camera effects. No recognizable characters or movie shots.",
+  "reference": "apps/web/public/scenes/scene--australia-sydney-opera-house--companion-rare--v01.webp",
+  "scenes": {
+    "daguan-petals-v3": {
+      "scene": "Beijing Qing garden at soft spring dawn, winding brook, small white arched bridge beneath peach blossom. A garden keeper at far left in a plain indigo cotton jacket sweeps petals with a fine twig broom. She gently tips a wicker flower basket so that a trail of blush petals skitters across the stone at lower center all the way to the right. A single small blossom on the path at x 54%, y 86%",
+      "side": "right",
+      "ground": "flower-strewn smooth stone footpath"
+    },
+    "daguan-bamboo-v3": {
+      "scene": "A bamboo courtyard in a traditional Beijing garden seen through an elegant moon gate, slim wet bamboo leaves, silky drizzle, a small grey courtyard sparrow bathing in a puddle in middle right. Three drops spray into the air as the bird fluffs its wings. A long slender bamboo leaf hangs down at center with one glistening raindrop near x 48%, y 66%, about to fall. Cool spacious stillness",
+      "side": "left",
+      "ground": "wide dry stone threshold just outside the rain"
+    },
+    "huaguo-waterfall-v3": {
+      "scene": "Sunlight through the mist of Mount Huaguo waterfall in front of a cave and small turquoise pool, ripe peaches on high boughs. A single juvenile golden brown macaque on a mossy rock at mid left across the brook, looking down and to the right and raising one hand in a shy wave, about one fifth of picture height. Broad flat warm foreground rock, dry on right, distant temple",
+      "side": "right",
+      "ground": "broad flat rock"
+    },
+    "huaguo-cloud-v3": {
+      "scene": "Huaguo mountain temple roofs in cloud sea, bent pines and carved stone rail. Upper left one Chinese mountain porter wearing a woven hat walks away up the broad stone path with two small baskets of peaches on a shoulder pole. He turns his head to look back with a smile toward the right foreground. One peach leaf falls behind him. Beautiful luminous sea of clouds and level granite resting terrace",
+      "side": "right",
+      "ground": "granite path leading toward the porter"
+    },
+    "oxford-tea-v3": {
+      "scene": "An eccentric long English garden tea party under an ancient oak at an Oxford college, rose hedges and many empty mismatched chairs and pastel teapots, one ordinary wild brown rabbit with one ear cocked and one ear down sitting under the nearest chair near the middle of the image, looking out toward the open lawn on left, nose twitching, a few fallen flower petals. Rabbit feet 72% from top and natural tiny scale",
+      "side": "left",
+      "ground": "flat garden path"
+    },
+    "oxford-door-v3": {
+      "scene": "A barely paw-sized blue garden door with a brass keyhole under arching English roses in the left side of an old Oxford college wall. One small garden snail carrying a spiral shell travels along an ornate old brass key on a fallen leaf near the center on the ground (x 46%, y 81%). Tiny silver snail trail leads back to the door, daisies, far glimpse of spires",
+      "side": "right",
+      "ground": "soft short moss lawn"
+    },
+    "mancha-wind-v3": {
+      "scene": "La Mancha plain of Consuegra windmills with cloth sails, muted golden wheat, towering pale clouds, dusty lane. A small grey donkey with two wicker panniers stops at right on the path, bends its head low looking diagonally down toward the open lower left. A few long wheat stalks protrude from the basket, ears tilted forward. Keep donkey at modest scale in middle distance, muzzle at half height",
+      "side": "left",
+      "ground": "sunlit dusty path"
+    },
+    "mancha-shadow-v3": {
+      "scene": "Spanish windmill at Consuegra in late sunlight. A huge sail shadow falls across the old white plaster wall. A bearded miller in a rolled linen shirt leaning out from a low wooden half-door on the left playfully makes a shadow with two fingers like rabbit ears beside the larger shadow, low on the wall. Rabbit hand shadow near the horizontal center at 63% down the picture, his eyes smiling down and right. A few sacks of flour",
+      "side": "right",
+      "ground": "warm wide doorstep along white wall"
+    },
+    "avonlea-gables-v3": {
+      "scene": "Prince Edward Island green-gabled white farmhouse, apple blossoms and a clothesline, red earth. Beneath a wicker chair at the right a smiling elderly woman in a straw gardening hat winds a single smooth pale blue strand from an open sewing basket; thread extends down across the verandah toward the EMPTY lower left. No ball of wool in the image. A soft breeze catching a white sheet",
+      "side": "left",
+      "ground": "flat painted veranda planks"
+    },
+    "avonlea-lane-v3": {
+      "scene": "Prince Edward Island tunnel of white apple blossom, split rail fence. A gentle farm goose and two fluffy goslings waddle rightward down the dusty rose lane in a loose line crossing the central ground. The last gosling at x 51%, y 72% looks behind it toward the open path on the left. Farm wagon in the far distance",
+      "side": "left",
+      "ground": "wide red dirt lane"
+    },
+    "notredame-bells-v3": {
+      "scene": "Sunbeams crossing old Paris cathedral belfry, massive bronze bell to the right, oak beams, Paris rooftops visible through high Gothic arch. A tiny grey pigeon perches on a low sill near center right with one wing raised in mid preen, facing left. One loose soft feather floating at x 50%, y 63% from top. Fine airy dust",
+      "side": "left",
+      "ground": "plank floor of the belfry"
+    },
+    "notredame-river-v3": {
+      "scene": "Notre Dame twin cathedral towers over the Seine in pearly afternoon sun; a used book seller in a dark flat cap on the left leans on one elbow at his riverside stall and holds up a tiny round pocket mirror to his left eye like a monocle, smiling at the viewer. Nearby an open blank sketchbook and little pencil on the counter. A generous honey colored wooden bookstall counter fills the lower third",
+      "side": "right",
+      "ground": "broad wood bookstall counter"
+    },
+    "roma-steps-v3": {
+      "scene": "Rome Spanish Steps with azalea urns at the sides and Trinita dei Monti on top. At middle left a young local florist in linen apron seated on the steps puts a single fallen pale azalea on the edge of the step, looking to the right; silver bucket of flowers and damp petals beside her sandals. Blossom is on the paving at x 46% y 82%. No food or dishes",
+      "side": "right",
+      "ground": "broad level travertine landing"
+    },
+    "roma-scooter-v3": {
+      "scene": "Quiet sunlit Roman cobblestone lane by Piazza di Spagna, a vintage pale sage scooter parked at the right with a woven flower basket. A little chestnut Italian street dog lies curled up asleep beside its front tire just right of center. A band of warm sun falls across the sleeping dog and continues onto the paving at left, feather-soft shadows",
+      "side": "left",
+      "ground": "smooth cobbles inside the same sunbeam"
+    },
+    "salzburg-garden-v3": {
+      "scene": "Mirabell garden, patterned pastel flowers and distant fortress of Salzburg. From the end of a low stone balustrade, a local gardener on the left bends over with a metal watering can. A last tiny trickle crosses the path at an angle, little wet prints lead to left. He looks curiously over the wet streak toward open paving at right. Warm shifting leaf shadows",
+      "side": "right",
+      "ground": "wide limestone paving"
+    },
+    "salzburg-meadow-v3": {
+      "scene": "Salzburg alpine meadow, layers of pale green hills under soaring cumulus and faraway town spires. A little cream lamb at right wakes and stretches with front knees low and back legs straight, tilting its head toward the empty meadow on left. A slim shepherd crook and acoustic guitar leaning on the fence behind. Late summer buttercups",
+      "side": "left",
+      "ground": "level short meadow grass"
+    },
+    "vienna-wheel-v3": {
+      "scene": "Prater ferris wheel in the distance, soft red cabins and dusty warm dusk, two bicycles. On the right a Viennese street performer in a plain cap holds a large bubble wand. Several translucent bubbles drift left, the lowest one prominent x 51%, y 62%. He is watching the lowest bubble and smiling. No circus outfit, subtle string lights, chestnut trees",
+      "side": "left",
+      "ground": "wide park promenade"
+    },
+    "vienna-vinyl-v3": {
+      "scene": "In a cozy Vienna record shop a turntable and vinyl spinning behind a maple counter with a red tram reflected in window. A curly haired older woman behind the counter on left wears one earphone and holds the other big brown padded earpiece low near the middle of the counter toward right, eyes following her hand with a gentle smile. Records without lettering. Angled window light",
+      "side": "right",
+      "ground": "clean broad maple counter"
+    },
+    "hongkong-flask-v3": {
+      "scene": "1960s Hong Kong at twilight, old jade shutters, a steep alley in the distance, vapor and gold light. A gentle middle aged Cantonese woman running a tiny noodle stall on left, white apron and rolled sleeves, bending to set a little blue saucer of water on the ground just left of center and looking at empty pavement to right. A floral enamel food flask on a stool beside her, patterned tiles glistening, cinematic but new angle",
+      "side": "right",
+      "ground": "dry terrazzo pavement"
+    },
+    "hongkong-rain-v3": {
+      "scene": "Old Hong Kong steep stepped lane at rainy blue hour, rain dripping from a striped awning, jade shutters. A young adult local man seen in three quarter back view in middle right walking away with a faded rust oilpaper umbrella above him. His hand tips the umbrella over an empty patch of sheltered pavement to his left and he glances over his left shoulder toward it. A few dim peach lights reflected in water",
+      "side": "left",
+      "ground": "dry stone walkway beneath umbrella"
+    },
+    "casablanca-piano-v3": {
+      "scene": "Moroccan cafe in Casablanca with scalloped arch, filtered morning light, a pianist seen only in profile at the upper right at a honey oak piano. His fingers are resting on keys and he smiles down toward the left. A long upholstered bench parallel to the piano in the foreground, one tasseled cushion near his end. A small cup and billowing net curtain",
+      "side": "left",
+      "ground": "flat upholstered seat of a wide bench"
+    },
+    "casablanca-flight-v3": {
+      "scene": "Casablanca aerodrome through pearl sea fog, vintage silver twin prop airplane in far distance. On left, a Moroccan airport porter in simple tan jacket is leaning from a luggage cart, waving goodbye with one open hand toward the right. Two battered leather suitcases on cart, long shadows, soft sunrise. A spacious low terminal terrace",
+      "side": "right",
+      "ground": "flat stone terrace"
+    },
+    "paris-cafe-v3": {
+      "scene": "Outside a Paris Montmartre cafe with a soft awning and ivory basilica along the sloping street in the distance. A young Parisian waiter in an apron on the RIGHT crouches to place a folded striped linen napkin on the ground, smiling down at the empty cobbles on the left. A little tray with two coffee cups on an iron bistro table. Morning sun",
+      "side": "left",
+      "ground": "pale sidewalk"
+    },
+    "paris-photos-v3": {
+      "scene": "Old analog photo booth in a covered passage opening onto Montmartre steps. A Parisian photographer at the far right of the booth in a loose jacket, bending to look into a vintage camera on a low tripod, lens pointing down toward the open area in the foreground at viewer left. Burgundy half curtain, a stool at edge, blank photo strip, brass lanterns",
+      "side": "left",
+      "ground": "cream and gold mosaic floor"
+    },
+    "shonan-train-v3": {
+      "scene": "Kamakura coastal railway winding round Shonan, soft green and ivory train beyond a garden fence, mist over the Pacific. In the garden foreground on the right a white gull hovers just above the low fence facing left with its wings spread, the strong coastal breeze lifts a trailing blue ribbon tied to the railing. No road or tracks near the viewer",
+      "side": "left",
+      "ground": "safe stone garden terrace well away from the railway"
+    },
+    "shonan-ball-v3": {
+      "scene": "Sunset on the empty open air basketball court above Shonan beach in Kamakura. A single smiling young adult woman local basketball player wearing unbranded sea blue athletic shirt and shorts on the left, crouching on one knee and gently rolling an orange basketball with one hand along the court toward the empty foreground on right. Ball fully visible near center x 48 percent, bottom of ball y 72 percent, hand releasing it. Weathered hoop, palm fronds and the ocean",
+      "side": "right",
+      "ground": "smooth pastel court"
+    },
+    "suwa-sky-v3": {
+      "scene": "Panoramic Lake Suwa from a grassy orchard hill, quiet pale lilac dusk with a single slender comet, lights beginning to twinkle round the shore. A seated couple of elderly Japanese stargazers in knit cardigans on the far left, one holds up a little pair of binoculars, the other leans back pointing toward the distant bright tail high above the center of the lake. All gazing toward the sky",
+      "side": "right",
+      "ground": "grassy observation bank"
+    },
+    "suwa-cord-v3": {
+      "scene": "Lake Suwa shore in soft spring light. On the right an elderly Japanese artisan with glasses sits at a traditional small braiding loom, holding up a long soft cord of muted vermilion threads. She watches the loose tassel curl toward the left, tassel tip suspended low over empty porch floor around x 46% and y 66%. Tiny boats on the calm lake",
+      "side": "left",
+      "ground": "broad pale timber porch"
+    },
+    "sayama-acorns-v3": {
+      "scene": "Sayama Hills in early autumn, tunnel in the hedge, morning sun through huge old camphor trees. On left a tiny native Japanese squirrel stands just under the hedge with paws raised and tail curled watching an acorn that has rolled across the path. One prominent acorn at x 48% on the earth at y 84%, the trail leads to the squirrel. Hazel and soft sage",
+      "side": "right",
+      "ground": "soft woodland path"
+    },
+    "sayama-shelter-v3": {
+      "scene": "From within an open little wooden bus shelter in the Sayama hills during summer rain, rice fields and a distant bus. A middle aged Japanese farmer in a straw hat at far right also sheltering from rain holds the stem of an enormous green taro leaf. He extends it as a shelter low over the empty spot at left. He looks down affectionately under the leaf, droplets shed from edges. Low leafy canopy safely above the empty wooden floor",
+      "side": "left",
+      "ground": "dry timber floor under the big leaf"
+    },
+    "yakushima-cedar-v3": {
+      "scene": "In the primeval emerald forest of Yakushima a huge split ancient cedar tree with small ferns growing in its scar. On right an adult Japanese forest ranger with a hand lens kneels in the moss and points to a little fiddlehead fern unfurling in a ray of sunlight at ground level near x 48% y 81%, beads of dew and muted filtered greens",
+      "side": "left",
+      "ground": "low moss covered rock"
+    },
+    "yakushima-pool-v3": {
+      "scene": "A clear turquoise stream in Yakushima virgin forest, towering cedars, lush moss, ferns, ripples and sunbeams. A spotted sika fawn (a quarter of the image height) at middle right lowering its head to drink at the far end of a shallow still pool. Its nose points diagonally down toward the left and its reflection; broad flat pale granite in the foreground with dry rock on left, low camera looking across the stream",
+      "side": "left",
+      "ground": "dry granite shelf"
+    },
+    "iwafune-snow-v3": {
+      "scene": "Iwafune local train station at snowfall, far away lights of a train and station clock. Close view along broad wooden waiting-room bench on the safe inner side of the station. A lone local passenger in a camel coat sits at left reading folded blank paper, scarf trailing across the seat to the right. Their hand gently spreads the end of a wool scarf on the empty section of bench at right, inviting a nap. No writing or passengers on tracks",
+      "side": "right",
+      "ground": "wide seat covered with soft wool"
+    },
+    "iwafune-blossom-v3": {
+      "scene": "A giant flowering cherry tree at dawn on the edge of rice fields near Iwafune. Distant little local train. One tiny Japanese white-eye bird with olive back and white eye ring on the right stands on the corner of a pale blue folded envelope under the tree. A few petals drift toward the left. The bird faces left; envelope is held in place by the bird’s little feet",
+      "side": "left",
+      "ground": "quiet dusty path scattered with petals"
+    },
+    "uji-brass-v3": {
+      "scene": "On the stone riverbank in Uji Kyoto beneath an old bridge at sunset, a local adult Japanese brass musician with short hair in a loose ivory shirt and green trousers sits to the right on a low step, blowing gently into a small gleaming euphonium, looking down at the open space just to the left. Empty instrument case to their side, distant roof tiles, cormorants, amber river",
+      "side": "left",
+      "ground": "wide pale stone step"
+    },
+    "uji-hill-v3": {
+      "scene": "A Japanese student brass ensemble of three young adults in plain casual linen clothes taking a break on the Daikichiyama wooded lookout high above Uji town. They are grouped on left with polished instruments resting in open cases and one seated man with his arms stretched above his head yawning, other players looking down toward the right and laughing. Violet haze, first lights over the river at dusk, wooden rail",
+      "side": "right",
+      "ground": "wide wooden viewing deck"
+    }
+  }
+}

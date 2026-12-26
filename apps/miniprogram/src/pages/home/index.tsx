@@ -4,13 +4,14 @@
  * left/top/width/height 百分比 + transform + clip-path 的内联串，
  * WebView 渲染器下 WXSS 直接兼容（README 记录 Skyline 差异）。
  */
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Taro from '@tarojs/taro'
 import { Image, Input, Text, View } from '@tarojs/components'
 import {
   LANDMARK_SCENES_SHIPPING_ELIGIBLE,
 } from '@bravecat/core/assets/starterCatalog'
 import { resolveHomeScene } from '@bravecat/core/homeTheme'
+import { getFootprints, REVISIT_MESSAGE } from '@bravecat/core/footprints'
 import { resolvePostcardComposition } from '@bravecat/core/postcards'
 import type { TravelState } from '@bravecat/core/travel'
 import { controller, hydrateOnce } from '../../game/controller'
@@ -99,6 +100,11 @@ export default function Home() {
   const unreadPostcardCount = game.postcards.received.filter(
     ({ isRead }) => !isRead,
   ).length
+  const hasNewReunion = useMemo(() => {
+    if (!unreadPostcardCount) return false
+    const { surpriseIds } = getFootprints(game.postcards.received, STARTER_CATALOG)
+    return game.postcards.received.some(card => !card.isRead && surpriseIds.has(card.id))
+  }, [game.postcards.received, unreadPostcardCount])
 
   const currentTripId = travel.kind === 'planned'
     ? `${activeCatKey}-${travel.plan.itinerary.departsAt}`
@@ -113,6 +119,7 @@ export default function Home() {
     ? '这次没能保存，先别退出小程序。'
     : hydrateNotice
   const statusLine = persistenceNotice
+    || (hasNewReunion ? `${REVISIT_MESSAGE}去相册看看吧。` : '')
     || travelStatusCopy(travelPresence, catName, currentTripSouvenirCount)
     || (unreadPostcardCount > 0
       ? `有 ${unreadPostcardCount} 张新明信片寄到了。`

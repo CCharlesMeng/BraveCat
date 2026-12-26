@@ -128,3 +128,146 @@
     flex: 1;
   }
 }
+
+.album-shell .tab {
+  flex: 1;
+  text-align: center;
+  padding-inline: 6px;
+}
+
+.encounter-count {
+  color: #57755e;
+}
+
+.reunion-mark {
+  align-self: flex-start;
+  padding: 2px 14px;
+  border: 1px solid rgba(163, 91, 61, .45);
+  border-radius: 8px;
+  color: #934d38;
+  background: #fff2df;
+}
+
+.atlas {
+  padding: 12px 0;
+  color: #465c51;
+}
+
+.atlas-heading,
+.atlas-line,
+.atlas-letter,
+.atlas-progress {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.atlas-heading {
+  padding: 0 6px 14px;
+  font-size: 24px;
+
+  text:first-child {
+    font-size: 32px;
+    font-weight: 600;
+  }
+}
+
+.atlas-paper {
+  position: relative;
+  height: 0;
+  padding-top: 50%;
+  border-radius: 18px;
+  background: linear-gradient(165deg, #e6eeea, #d1e3e4);
+}
+
+.atlas-world {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.atlas-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 106px;
+  height: 72px;
+  line-height: 1.3;
+  border-radius: 26px;
+  background: rgba(255, 253, 243, .9);
+  border: 2px dashed rgba(98, 100, 84, .36);
+  color: #626457;
+  font-size: 24px;
+
+  text:last-child {
+    font-size: 21px;
+  }
+
+  &.visited {
+    border: 2px solid #8da78c;
+    background: #e3edda;
+    color: #355842;
+  }
+
+  &.selected {
+    border: 2px solid #fff6dd;
+    box-shadow: 0 0 0 2px #5b7969;
+    background: #547461;
+    color: #fffdf2;
+  }
+}
+
+.atlas-caption {
+  display: block;
+  margin: 14px 0 32px;
+  text-align: center;
+  font-size: 23px;
+  color: #6e6e60;
+}
+
+.atlas-place {
+  border-top: 1px solid #d9d4c0;
+  color: #726f63;
+
+  &.visited {
+    color: #3e604e;
+  }
+}
+
+.atlas-line,
+.atlas-letter {
+  min-height: 88px;
+  padding: 0 10px;
+}
+
+.atlas-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.atlas-pending,
+.atlas-progress {
+  font-size: 24px;
+}
+
+.atlas-progress text:last-child {
+  color: #864b36;
+}
+
+.atlas-letter {
+  font-size: 24px;
+  padding-inline: 24px;
+  background: rgba(255, 253, 245, .75);
+
+  .reunion-mark {
+    align-self: center;
+    font-size: 22px;
+  }
+}

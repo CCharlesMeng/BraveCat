@@ -35,6 +35,10 @@
     resolveHomeScene,
     type HomeCustomization,
   } from '@bravecat/core/homeTheme'
+  import WallPrint from './lib/WallPrint.svelte'
+  import { getFootprints, REVISIT_MESSAGE } from '@bravecat/core/footprints'
+  import FootprintMap from './lib/FootprintMap.svelte'
+  import './lib/album-footprints.css'
   import HomeThemePicker from './lib/HomeThemePicker.svelte'
   // dev-only 家主题配置器，生产构建不会挂载。
   import ThemeLab from './lib/ThemeLab.svelte'
@@ -231,7 +235,7 @@
   }>
 
   let activeDrawer = $state<DrawerName | null>(null)
-  let albumView = $state<AlbumView>('postcards')
+  let albumView = $state<AlbumView | 'footprints'>('postcards')
   let albumDetail = $state<AlbumDetail>(null)
   let shopCategory = $state<ShopCategory>('snack')
 
@@ -400,6 +404,11 @@
       ).length
       : 0,
   )
+  const footprints = $derived(getFootprints(game.postcards.received, STARTER_CATALOG))
+  const placeProgress = $derived(new Map(footprints.places.map(place => [place.id, place])))
+  const unreadRevisit = $derived(game.postcards.received.some(
+    card => !card.isRead && footprints.surpriseIds.has(card.id),
+  ))
   const unreadPostcardCount = $derived(
     game.postcards.received.filter(({ isRead }) => !isRead).length
       + game.stories.collections.reduce((sum, entry) => sum + entry.acts.filter((act) => !act.isRead).length, 0),
@@ -567,6 +576,7 @@
 
   const openAlbum = () => {
     albumDetail = null
+    if (unreadRevisit) albumView = 'postcards'
     void openDrawer('album')
   }
 
@@ -1230,11 +1240,9 @@
               })}
             >
               {#if canRenderLandmarkScenes}
-                <img
-                  src={composition.scene.src}
-                  alt=""
-                  aria-hidden="true"
-                />
+                {#key postcard.id}
+                  <WallPrint {composition} />
+                {/key}
               {:else}
                 <span class="display-postcard-art" aria-hidden="true"></span>
               {/if}
@@ -1454,6 +1462,7 @@
   <p class="status-line" aria-live="polite">
     {persistenceNotice
       || transferNotice
+      || (unreadRevisit && REVISIT_MESSAGE)
       || travelStatus
       || (unreadPostcardCount > 0
         ? `有 ${unreadPostcardCount} 张新明信片寄到了。`
@@ -1714,14 +1723,51 @@
         </section>
       </div>
     {:else if activeDrawer === 'album'}
-      <div class="drawer-content album-content">
+      {#if !albumDetail}
+        <div class="album-tabs" aria-label="相册分类">
+          <button type="button" class:active={albumView === 'stories'} aria-pressed={albumView === 'stories'} onclick={() => albumView = 'stories'}>小故事 <span>{game.stories.collections.length}</span></button>
+          <button
+            type="button"
+            class:active={albumView === 'postcards'}
+            aria-pressed={albumView === 'postcards'}
+            onclick={() => albumView = 'postcards'}
+          >
+            明信片
+            <span>{game.postcards.received.length}</span>
+          </button>
+          <button
+            type="button"
+            class:active={albumView === 'souvenirs'}
+            aria-pressed={albumView === 'souvenirs'}
+            onclick={() => albumView = 'souvenirs'}
+          >
+            纪念品
+            <span>{game.souvenirs.received.length}</span>
+          </button>
+          <button
+            type="button"
+            class:active={albumView === 'footprints'}
+            aria-pressed={albumView === 'footprints'}
+            onclick={() => albumView = 'footprints'}
+          >足迹 <span>{footprints.visited}</span></button>
+        </div>
+      {/if}
+      {#if albumView === 'footprints'}
+        <div class="drawer-content album-content" hidden={!!albumDetail}>
+          <FootprintMap progress={footprints} onOpen={id => {
+            postcardExportNotice = ''
+            albumDetail = { kind: 'postcards', id }
+          }} />
+        </div>
+      {/if}
+      <div class="drawer-content album-content" hidden={!albumDetail && albumView === 'footprints'}>
         {#if albumDetail}
           <section class="album-detail" aria-label="收藏详情">
             <button
               class="detail-back"
               type="button"
               onclick={() => albumDetail = null}
-            >返回相册</button>
+            >{albumView === 'footprints' ? '返回足迹' : '返回相册'}</button>
             {#if selectedPostcard}
               {@const composition = resolvePostcardComposition(
                 STARTER_CATALOG,
@@ -1732,6 +1778,16 @@
                 destinationName={findDestination(selectedPostcard.destinationId)?.name ?? '远方'}
                 renderScene={canRenderLandmarkScenes}
               />
+              {@const visit = placeProgress.get(selectedPostcard.destinationId)}
+              {#if visit}
+                <div class="letter-progress">
+                  <span>{visit.name}</span>
+                  <span>相遇 {visit.collected}/{visit.total}</span>
+                </div>
+              {/if}
+              {#if footprints.surpriseIds.has(selectedPostcard.id)}
+                <p class="revisit-letter"><span>重游</span>{REVISIT_MESSAGE}</p>
+              {/if}
               <div class="postcard-export">
                 <button
                   type="button"
@@ -1760,40 +1816,23 @@
               </div>
             {/if}
           </section>
-        {:else}
-          <div class="album-tabs" aria-label="相册分类">
-            <button type="button" class:active={albumView === 'stories'} aria-pressed={albumView === 'stories'} onclick={() => albumView = 'stories'}>小故事 <span>{game.stories.collections.length}</span></button>
-            <button
-              type="button"
-              class:active={albumView === 'postcards'}
-              aria-pressed={albumView === 'postcards'}
-              onclick={() => albumView = 'postcards'}
-            >
-              明信片
-              <span>{game.postcards.received.length}</span>
-            </button>
-            <button
-              type="button"
-              class:active={albumView === 'souvenirs'}
-              aria-pressed={albumView === 'souvenirs'}
-              onclick={() => albumView = 'souvenirs'}
-            >
-              纪念品
-              <span>{game.souvenirs.received.length}</span>
-            </button>
-          </div>
-
+        {:else if albumView !== 'footprints'}
           {#if albumView === 'stories'}
             <StoryAlbum collections={game.stories.collections} />
           {:else if albumView === 'postcards'}
             {#if postcardsByPostmark.length > 0}
-              <p class="drawer-intro">按邮戳时间排列，最近寄到家的在前。</p>
+              <button class="footprint-summary" type="button" onclick={() => albumView = 'footprints'}>
+                <span>走过 {footprints.visited} / {footprints.places.length} 地</span>
+                <span>相遇 {footprints.collected} / {footprints.total}</span>
+                <span>看地图 <span aria-hidden="true">›</span></span>
+              </button>
               <ul class="collection-grid" aria-label="收到的明信片">
                 {#each postcardsByPostmark as postcard}
                   {@const composition = resolvePostcardComposition(
                     STARTER_CATALOG,
                     postcard,
                   )}
+                  {@const progress = placeProgress.get(postcard.destinationId)}
                   <li>
                     <button
                       class="collection-card postcard-collection-card"
@@ -1819,7 +1858,13 @@
                       </span>
                       <span class="collection-copy">
                         <strong>{findDestination(postcard.destinationId)?.name ?? '远方'}</strong>
-                        <small>{composition.postmarkDate.slice(0, 10)}</small>
+                        <small class="postmark-line">
+                          {composition.postmarkDate.slice(0, 10)}
+                          {#if progress}<span>相遇 {progress.collected}/{progress.total}</span>{/if}
+                        </small>
+                        {#if footprints.surpriseIds.has(postcard.id)}
+                          <span class="revisit-seal">重游惊喜</span>
+                        {/if}
                       </span>
                     </button>
                   </li>
