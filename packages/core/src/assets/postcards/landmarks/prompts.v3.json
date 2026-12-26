@@ -1,0 +1,76 @@
+{
+  "template": "Use case: illustration-story. Paint one new scene in the SAME SERIES as attached reference 1. Reference is the visual style master ONLY: match the quiet pale luminous vintage watercolor, exact restrained pigment strength, value range, low contrast, fine warm graphite lines and subtle velvety ivory paper throughout. Replace ALL its content, architecture and layout with the following scene, no Sydney elements. Horizontal full-bleed 4:3. {scene}. Knee-height view. Spacious composition, one precise intimate gesture, realistic relative sizes, distant scenery through layers of air. Leave the lower {side} clear of obstructions as a wide continuous level {ground} covering the bottom third of the painting. A pet will be added to that empty spot later; do NOT draw a cat, pet stand-in, shadow placeholder, marks or guide. Use soft diffuse light from upper left, soft contact shadows. Faded mineral hues, dusty slate blues, light moss, pale honey and soft burnt sienna. Avoid saturated bright colors, postcard borders, vignettes, lettering, pure whites, harsh outlines, deep blacks, 3D, camera effects. No recognizable characters or movie shots.",
+  "reference": "apps/web/public/scenes/scene--australia-sydney-opera-house--companion-rare--v01.webp",
+  "scenes": {
+    "fuji-lake-v3": {
+      "scene": "Snowcapped Mt Fuji across quiet Lake Kawaguchi at pearl dawn, a single faint pink cherry branch in upper left, small wooden boat far away. At the waterline a mother mallard with two ducklings, standing on pale sand just left of center (x 43%, feet y 72%), mother turns her head right, one duckling looks up at the open beach to her right, only 15% of picture height overall. A thin ripple curls toward the sandy shore",
+      "side": "right",
+      "ground": "fine sandy beach"
+    },
+    "fuji-maple-v3": {
+      "scene": "Mount Fuji autumn view from Japanese tea pavilion, faded rust maple leaves overhead. A Japanese lady in a plain linen indigo apron kneels at right on a cedar terrace, turning her smiling face toward the planks on left. She holds a single maple leaf by its stem low in the air in front of her, leaf center x 53% y 66% from top. A black iron teapot and two little cups at far right",
+      "side": "left",
+      "ground": "pale cedar planks"
+    },
+    "venice-canal-v3": {
+      "scene": "Venice Rialto bridge and bustling Grand Canal behind a black gondola moored by a low stone quay. On the right, a smiling middle aged Venetian gondolier with a straw hat and a striped shirt, kneeling in the boat, raising one open hand to wave down towards the empty quay on the left. His face and waving hand are just above center height. A broad empty stone landing in the foreground stretches all the way to his boat",
+      "side": "left",
+      "ground": "pale stone quay"
+    },
+    "venice-lantern-v3": {
+      "scene": "Venice blue hour on a small canal with a humpback footbridge, one moored gondola and lantern glow. An elderly Venetian net mender on a low stool at far left, mending a fishing net on his lap, pauses and looks down to lower right with a smile. A single loose strand of tan twine unwinds from the net reaching the paving near x 48%, no ball of yarn. Dark green shutters. Luminous mauve and straw reflections",
+      "side": "right",
+      "ground": "pale stone quay"
+    },
+    "santorini-roofs-v3": {
+      "scene": "Sunlit Oia, iconic whitewashed arches with blue domed churches and soft sea, soft bougainvillea. One small shaggy cinnamon and white Greek village puppy (only a sixth of picture height) on the white terrace, front paws lowered to the floor, rear up in a joyful play bow, cheeky tilted face looking toward the EMPTY terrace on right. Puppy is just left of center with front paws 70% down the picture, tail wagging",
+      "side": "right",
+      "ground": "whitewashed terrace"
+    },
+    "santorini-sails-v3": {
+      "scene": "Santorini Oia at late afternoon, old white windmill, a tiny sailboat in dusty blue caldera. A Greek islander with a long grey braid in simple linen dress sits at far right knitting on a low white step, glancing affectionately down to her left, a small straw knitting basket on her right. A folded faded ochre shawl lies flat across the LEFT foreground white terrace to form a generous soft bed. No ball of wool",
+      "side": "left",
+      "ground": "terrace draped with a soft ochre wool shawl"
+    },
+    "iguazu-rainbow-v3": {
+      "scene": "A huge pale curtain of Iguazu Falls with subtle prism in the mist. A local river guide with straw sunhat and field notebook crouches on right of the viewing deck looking toward lower left. Points gently up and left along the arc of the rainbow, his outstretched hand at 55 percent of the width from left, backed by white spray. A few tiny swifts in mist. Simple wooden rail",
+      "side": "left",
+      "ground": "weathered plank deck"
+    },
+    "iguazu-mist-v3": {
+      "scene": "A tropical rainforest clearing with an soft bromeliad on left, glimpses of distant Iguazu Falls in spray, warm shafts of sun through dense emerald leaves. One soft open-winged soft blue morpho butterfly, large enough to see clearly but only 9 percent of image width, HOVERING JUST ABOVE the trail in the lower middle, centered at 57% from left and 66% down from top, wings tilted to the right",
+      "side": "right",
+      "ground": "dry sandy forest path"
+    },
+    "goreme-balloons-v3": {
+      "scene": "A few muted patterned hot air balloons floating above Goreme fairy chimneys in apricot dawn light. On the far left, a friendly Turkish balloon pilot in a tan vest sitting against a wicker balloon gondola at rest with coiled ropes, having a breakfast of bread and tea. He glances down toward the empty stone terrace at right, reaching out with a tiny spoon in his hand. No extra bowls or animals",
+      "side": "right",
+      "ground": "pale sandstone terrace"
+    },
+    "goreme-pottery-v3": {
+      "scene": "In a sunlit Goreme courtyard among distant Cappadocia fairy chimneys, an old Anatolian potter with rolled sleeves smiles and leans over a low wheel on the left, presenting a tiny NEWLY THROWN EMPTY terracotta water bowl on the warm level flagstones near the bottom center, with his hand beside it; his gaze on the open pavement to the right. A few ochre pots and dappled vines, an intimate candid encounter",
+      "side": "right",
+      "ground": "level stone pavement"
+    },
+    "banff-canoe-v3": {
+      "scene": "Lake Louise turquoise water, red canoe, Victoria glacier and tall pines. Viewed along a broad wooden pier. One delightful striped local chipmunk, distinct but tiny (about 11 percent of image height), sitting alert with a pine cone between its forepaws, on the planks at x 46 percent and y 72 percent, turning toward the open sunlit planks to the left. Keep entire lower third as planks",
+      "side": "left",
+      "ground": "timber pier"
+    },
+    "banff-snow-v3": {
+      "scene": "Lake Louise frozen lake. Ice and snowy firs in blue morning haze. At mid right a warmly dressed adult woman in a cream hat and moss-green scarf crouches next to a little row of round paw prints in the powder and draws a continuous circle in the snow with a mitten, directing her gaze at the start of the tracks toward left. Ice skaters in distance. Prints lead off right and stop near the middle",
+      "side": "left",
+      "ground": "packed snow dusted with powder"
+    },
+    "namib-dune-v3": {
+      "scene": "Red ochre dunes at Sossusvlei in misty morning with spare elegant curves, one silver grass tuft. Two oryx with elegant long straight horns at mid-left on the plain, small but recognizable against the sand, one bends low to graze and the other watches the empty sand at right. Their long soft shadows fall toward right, a few tracks in sand",
+      "side": "right",
+      "ground": "level warm ochre sand"
+    },
+    "namib-trees-v3": {
+      "scene": "Pale cracked clay pan of Deadvlei with bare camel thorn trees and towering ochre dunes in mist. Close at ground level, a small desert guide group far off in distance, just TWO tiny figures. In the right middle ground a Namibian naturalist in khaki with rolled sleeves and canvas hat squats, looking down as she uses a thin twig to point out tiny zigzag lizard tracks in the smooth earth. Twig tip near x 49% y 84% from top. Tracks lead toward the empty left foreground",
+      "side": "left",
+      "ground": "pale flat clay with a delicate lizard trail"
+    }
+  }
+}

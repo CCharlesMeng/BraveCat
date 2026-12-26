@@ -45,6 +45,9 @@ export interface PostcardState {
 }
 
 export interface PostcardComposition {
+  work?: string
+  noteAtTop?: boolean
+  noteOnLeft?: boolean
   scene: {
     src: string
   }
@@ -77,13 +80,19 @@ export const createInitialPostcardState = (): PostcardState => ({
 })
 
 export const resolvePostcardComposition = (
-  _catalog: AssetCatalog,
+  catalog: AssetCatalog,
   postcard: ReceivedPostcard,
 ): PostcardComposition => {
   const { recipe } = postcard
   const [sceneLayer, portraitLayer] = recipe.layers
+  const work = catalog.destinations.find(({ id }) => id === postcard.destinationId)?.work
 
   return {
+    ...(work ? { work } : {}),
+    ...(recipe.composition.noteAtTop ? { noteAtTop: true } : {}),
+    ...(recipe.composition.noteOnLeft !== undefined
+      ? { noteOnLeft: recipe.composition.noteOnLeft }
+      : {}),
     scene: {
       // 存档配方里记录根相对路径；产出可加载 URL 时经 AssetResolver 解析。
       src: resolveAssetUrl(sceneLayer.src),

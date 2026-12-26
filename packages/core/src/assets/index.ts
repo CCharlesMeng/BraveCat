@@ -32,6 +32,10 @@ export interface CompositionSlot {
   scale: number
   pose: PortraitPose
   flip: boolean
+  /** 前景保留给互动对象，来信移到猫上方。 */
+  noteAtTop?: boolean
+  /** 指定信纸靠左或靠右，省略时按猫的位置自动选边。 */
+  noteOnLeft?: boolean
 }
 
 export interface SceneVariant {
@@ -40,11 +44,27 @@ export interface SceneVariant {
   imageSrc: string
   compositionSlot: CompositionSlot
   hasCompanion: boolean
+  /** 有专属来信时，与这幅场景一起锁定，避免串用其他场景的文案。 */
+  note?: string
+  /** 重游或原画来信抽到食物标签时可追加的短句。 */
+  foodPostscript?: string
+  /** 首次优先选用的互动，默认沿用原背景及信纸布局。 */
+  interaction?: PostcardInteraction
+  /** 有第二套互动时与首套轮换，缺少对应动作素材时仍用原画。 */
+  revisit?: PostcardInteraction
+}
+
+export interface PostcardInteraction extends Omit<CompositionSlot, 'pose'> {
+  action: string
+  note: string
+  imageSrc?: string
 }
 
 export interface Destination {
   id: DestinationId
   name: string
+  /** 作品名仅作相册中的灵感提示，不写入明信片画面。 */
+  work?: string
   sceneVariants: readonly SceneVariant[]
 }
 
@@ -53,6 +73,8 @@ export interface Portrait {
   name: string
   poses: Readonly<Record<BaselinePortraitPose, string>>
     & Readonly<Partial<Record<PortraitPose, string>>>
+  /** 只有该形象有对应原画时才启用，不代用别的猫。 */
+  postcardActions?: Readonly<Partial<Record<string, string>>>
 }
 
 export type ItemKind = 'snack' | 'wish' | 'toy'

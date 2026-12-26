@@ -9,10 +9,10 @@ vite 编译器）薄视图 + 平台端口适配器。领域逻辑、编排（Gam
 
 1. 仓库根目录 `npm install`（workspaces 一次装齐）。
 2. 起本地资产服务器（主包不含任何游戏美术图片，全部经 AssetResolver
-   加载；开发期指向 web 端的 public 目录）：
+   加载）。Web 开发服务器同时提供 public 资产和清单中的旅行明信片。
 
    ```bash
-   npx serve apps/web/public -l 8787
+   npm run dev --workspace @bravecat/web -- --host 127.0.0.1 --port 8787 --strictPort
    ```
 
    `.env.development` 已默认 `TARO_APP_ASSET_BASE_URL=http://127.0.0.1:8787`；
@@ -33,7 +33,7 @@ vite 编译器）薄视图 + 平台端口适配器。领域逻辑、编排（Gam
 
 | 变量 | 说明 |
 | --- | --- |
-| `TARO_APP_ASSET_BASE_URL` | 运行时游戏美术的 base URL（不带尾斜杠）。生产取 OSS/CDN 发布脚本（`scripts/publish-assets-oss.mjs`）的 `ASSET_CDN_BASE_URL` 同值；开发指向本地静态服务器。留空 = 根相对路径，在小程序里无法加载，等于「无美术」。 |
+| `TARO_APP_ASSET_BASE_URL` | 运行时游戏美术的 base URL（不带尾斜杠）。开发指向 Web 开发服务器。生产使用包含 `/postcards/`、`/postcard-poses/` 和原有资源的 HTTPS 站点。当前 OSS 脚本未上传新增图片，可使用完整的 Web 构建产物。留空 = 根相对路径，在小程序里无法加载，等于「无美术」。 |
 | `TARO_APP_API_BASE_URL` | 云功能 API 地址（不带尾斜杠），对应 web 端的 `VITE_API_BASE_URL`。**留空 = 云同步整体关闭**，构建产物不发起任何云端请求（ADR-0009 的 feature flag）。取值与域名要求见下方「云同步」一节。 |
 | `TARO_APP_ID` | 正式小程序 AppID（可选；开发者工具测试号可不填）。 |
 

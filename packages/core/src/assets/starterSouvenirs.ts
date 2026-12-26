@@ -1,8 +1,9 @@
 import type { SouvenirDefinition } from './index'
 import { LANDMARK_DESTINATIONS } from './landmarkCatalog.generated'
+import { TRAVEL_CARDS } from './travelCards'
 
 export const STARTER_SOUVENIRS: readonly SouvenirDefinition[] =
-  LANDMARK_DESTINATIONS.flatMap(
+  [...LANDMARK_DESTINATIONS, ...TRAVEL_CARDS].flatMap(
     ({ id: destinationId, name }) => [
       {
         id: `${destinationId}--postmark-pin`,

@@ -150,7 +150,7 @@ export const calculatePortraitPlacement = (
   }
 }
 
-const readPixelBounds = (
+const readPortrait = (
   image: HTMLImageElement,
   createCanvas: () => HTMLCanvasElement,
 ) => {
@@ -162,11 +162,8 @@ const readPixelBounds = (
   const context = canvas.getContext('2d', { willReadFrequently: true })
   if (!context) throw new Error('当前设备无法读取小猫图层')
   context.drawImage(image, 0, 0, width, height)
-  return findPixelBounds(
-    context.getImageData(0, 0, width, height).data,
-    width,
-    height,
-  )
+  const pixels = context.getImageData(0, 0, width, height).data
+  return { canvas, context, pixels, bounds: findPixelBounds(pixels, width, height) }
 }
 
 const drawScene = (
@@ -210,7 +207,7 @@ const drawContactShadow = (
   const width = Math.max(20, placement.supportWidth * 1.18)
   const height = Math.max(5, Math.min(18, width * 0.1))
   context.save()
-  context.filter = 'blur(8px)'
+  context.filter = `blur(${8 * context.canvas.width / POSTCARD_WIDTH}px)`
   context.fillStyle = 'rgba(61, 52, 39, 0.24)'
   context.beginPath()
   context.ellipse(
@@ -226,25 +223,122 @@ const drawContactShadow = (
   context.restore()
 }
 
+// Stand, walk and stretch all have different contact points. Sample the bottom
+// silhouette in short strips, ignoring isolated translucent fur and the belly.
+const drawFootShadows = (
+  context: CanvasRenderingContext2D,
+  layer: ReturnType<typeof readPortrait>,
+  placement: PortraitPlacement,
+  flip: boolean,
+) => {
+  if (typeof context.createRadialGradient !== 'function') {
+    return drawContactShadow(context, placement)
+  }
+  const { bounds, canvas, pixels } = layer
+  const scale = placement.width / canvas.width
+  const bottom = bounds.y + bounds.height
+  const band = Math.ceil(bounds.height * 0.2)
+  const step = Math.ceil(bounds.width / 40)
+
+  context.save()
+  context.translate(placement.anchorX, placement.anchorY)
+  context.scale(flip ? -scale : scale, scale)
+  // Use gradients rather than canvas blur, which is unavailable on some phones.
+  const shadow = context.createRadialGradient(0, 0, 0, 0, 0, 1)
+  shadow.addColorStop(0, 'rgba(51, 41, 32, 0.22)')
+  shadow.addColorStop(0.48, 'rgba(51, 41, 32, 0.10)')
+  shadow.addColorStop(1, 'rgba(51, 41, 32, 0)')
+  context.fillStyle = shadow
+  const center = bounds.x + bounds.width / 2
+  const shade = (x: number, y: number, rx: number, ry: number) => {
+    context.save()
+    context.translate(x - center, y - bottom)
+    context.scale(rx, ry)
+    context.fillRect(-1, -1, 2, 2)
+    context.restore()
+  }
+  let left = bounds.x + bounds.width
+  let right = bounds.x
+  for (let x = bounds.x + Math.floor(step / 2); x < bounds.x + bounds.width; x += step) {
+    let y = bottom
+    while (y > bottom - band && pixels[((y - 1) * canvas.width + x) * 4 + 3] <= 128) {
+      y--
+    }
+    if (y <= bottom - band) continue
+    left = Math.min(left, x)
+    right = x
+    shade(x, y, step * 1.9, band * 0.19)
+  }
+  if (left < right) {
+    shade((left + right) / 2, bottom - band * 0.22, (right - left) * 0.74, band * 0.65)
+  }
+  context.restore()
+}
+
+// A small patch of the ground supplies bounce light. Keep it within the
+// existing alpha mask and strongest on the paws. Never tint the scenery.
+const reflectGround = (
+  scene: CanvasRenderingContext2D,
+  layer: ReturnType<typeof readPortrait>,
+  placement: PortraitPlacement,
+  scale: number,
+) => {
+  const { context, bounds } = layer
+  if (!('globalCompositeOperation' in context)) return
+  const radius = Math.max(1, Math.round(placement.supportWidth * scale * 0.32))
+  const depth = Math.max(1, Math.round(radius * 0.35))
+  let sample: Uint8ClampedArray
+  try {
+    context.globalCompositeOperation = 'source-atop'
+    if (context.globalCompositeOperation !== 'source-atop') return
+    sample = scene.getImageData(
+      Math.round(placement.anchorX * scale) - radius,
+      Math.round(placement.anchorY * scale) - depth,
+      radius * 2, depth * 2,
+    ).data
+  } catch {
+    // Older canvases may lack compositing or refuse reads of remote scenes.
+    return
+  }
+  const rgb = [0, 0, 0]
+  for (let i = 0; i < sample.length; i += 4) {
+    rgb[0] += sample[i]
+    rgb[1] += sample[i + 1]
+    rgb[2] += sample[i + 2]
+  }
+  const color = rgb.map(value => Math.round(value * 0.68 / (sample.length / 4))).join(',')
+  const light = context.createLinearGradient(0, bounds.y, 0, bounds.y + bounds.height)
+  light.addColorStop(0, `rgba(${color}, 0.04)`)
+  light.addColorStop(0.65, `rgba(${color}, 0.09)`)
+  light.addColorStop(1, `rgba(${color}, 0.21)`)
+  context.fillStyle = light
+  context.fillRect(bounds.x, bounds.y, bounds.width, bounds.height)
+  return layer.canvas
+}
+
 const drawPortrait = (
   context: CanvasRenderingContext2D,
   image: HTMLImageElement,
   placement: PortraitPlacement,
   flip: boolean,
+  reflected?: HTMLCanvasElement,
 ) => {
   context.save()
   if (flip) {
     context.translate(placement.anchorX * 2, 0)
     context.scale(-1, 1)
   }
-  context.drawImage(
-    image,
-    placement.x,
-    placement.y,
-    placement.width,
-    placement.height,
-  )
-  context.restore()
+  const { x, y, width, height } = placement
+  try {
+    if (reflected && 'imageSmoothingQuality' in context) context.imageSmoothingQuality = 'high'
+    context.drawImage(reflected ?? image, x, y, width, height)
+  } catch (error) {
+    // Some mini program canvases only accept images from their own factory.
+    if (!reflected) throw error
+    context.drawImage(image, x, y, width, height)
+  } finally {
+    context.restore()
+  }
 }
 
 const wrapText = (
@@ -294,10 +388,14 @@ const drawMessage = (
 ) => {
   const panelWidth = 560
   const panelHeight = 190
-  const panelX = 'portrait' in composition && composition.portrait.anchorX < 0.5
-    ? POSTCARD_WIDTH - panelWidth - 38
-    : 38
-  const panelY = POSTCARD_HEIGHT - panelHeight - 34
+  const atTop = 'noteAtTop' in composition && composition.noteAtTop
+  const onLeft = 'portrait' in composition
+    ? composition.noteOnLeft ?? (atTop
+      ? composition.portrait.anchorX < 0.5
+      : composition.portrait.anchorX >= 0.5)
+    : true
+  const panelX = onLeft ? 38 : POSTCARD_WIDTH - panelWidth - 38
+  const panelY = atTop ? 34 : POSTCARD_HEIGHT - panelHeight - 34
 
   context.save()
   context.fillStyle = 'rgba(248, 239, 216, 0.92)'
@@ -353,6 +451,7 @@ export const renderPostcardCanvas = async (
   destinationName: string,
   dependencies: PostcardRenderDependencies,
   signal?: AbortSignal,
+  format: 'postcard' | 'wall' = 'postcard',
 ) => {
   if ('kind' in composition && composition.kind === 'story-frame') {
     const frame = await dependencies.loadImage(composition.src)
@@ -373,36 +472,47 @@ export const renderPostcardCanvas = async (
     dependencies.loadImage(composition.portrait.src),
   ])
   if (signal?.aborted) return
-  const bounds = readPixelBounds(portrait, dependencies.createCanvas)
+  const layer = readPortrait(portrait, dependencies.createCanvas)
   const placement = calculatePortraitPlacement({
     width: imageWidth(portrait),
     height: imageHeight(portrait),
-  }, bounds, composition.portrait)
+  }, layer.bounds, composition.portrait)
 
-  canvas.width = POSTCARD_WIDTH
-  canvas.height = POSTCARD_HEIGHT
+  // Keep the same scene crop and portrait support, without six full-size canvases at home.
+  const scale = format === 'wall' ? 0.15 : 1
+  canvas.width = POSTCARD_WIDTH * scale
+  canvas.height = POSTCARD_HEIGHT * scale
   const context = canvas.getContext('2d')
   if (!context) throw new Error('当前设备无法合成明信片')
+  context.scale(scale, scale)
 
   context.fillStyle = '#f8efd8'
   context.fillRect(0, 0, POSTCARD_WIDTH, POSTCARD_HEIGHT)
   drawScene(context, scene)
 
-  const edgeBand = context.createLinearGradient(
-    placement.anchorX - placement.width * 0.55,
-    0,
-    placement.anchorX + placement.width * 0.55,
-    0,
-  )
-  edgeBand.addColorStop(0, 'rgba(248, 239, 216, 0)')
-  edgeBand.addColorStop(0.5, 'rgba(248, 239, 216, 0.07)')
-  edgeBand.addColorStop(1, 'rgba(248, 239, 216, 0)')
-  context.fillStyle = edgeBand
-  context.fillRect(0, 0, POSTCARD_WIDTH, POSTCARD_HEIGHT)
+  // Only v3 recipes use the new lighting. Collected cards retain their finish.
+  const scenePath = composition.scene.src.split(/[?#]/, 1)[0]
+  if (/\/postcards\/[^/]+\/[^/]+-v3\.webp$/.test(scenePath)) {
+    const reflected = reflectGround(context, layer, placement, scale)
+    drawFootShadows(context, layer, placement, composition.portrait.flip)
+    drawPortrait(context, portrait, placement, composition.portrait.flip, reflected)
+  } else {
+    const edgeBand = context.createLinearGradient(
+      placement.anchorX - placement.width * 0.55,
+      0,
+      placement.anchorX + placement.width * 0.55,
+      0,
+    )
+    edgeBand.addColorStop(0, 'rgba(248, 239, 216, 0)')
+    edgeBand.addColorStop(0.5, 'rgba(248, 239, 216, 0.07)')
+    edgeBand.addColorStop(1, 'rgba(248, 239, 216, 0)')
+    context.fillStyle = edgeBand
+    context.fillRect(0, 0, POSTCARD_WIDTH, POSTCARD_HEIGHT)
 
-  drawContactShadow(context, placement)
-  drawPortrait(context, portrait, placement, composition.portrait.flip)
-  drawMessage(context, composition, destinationName)
+    drawContactShadow(context, placement)
+    drawPortrait(context, portrait, placement, composition.portrait.flip)
+  }
+  if (format === 'postcard') drawMessage(context, composition, destinationName)
 }
 
 const canvasToBlob = (

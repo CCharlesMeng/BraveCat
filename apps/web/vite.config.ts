@@ -5,6 +5,10 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { VitePWA } from 'vite-plugin-pwa'
+import { postcardArtwork } from '../../scripts/lib/postcard-artwork.mjs'
+import classics from '../../packages/core/src/assets/postcards/classics/cards.js'
+import landmarks from '../../packages/core/src/assets/postcards/landmarks/cards.js'
+import references from '../../packages/core/src/assets/postcards/rights-review/cards.js'
 
 const appRoot = path.dirname(fileURLToPath(import.meta.url))
 const repositoryRoot = path.resolve(appRoot, '../..')
@@ -100,6 +104,11 @@ if (
 export default defineConfig({
   plugins: [
     svelte(),
+    postcardArtwork(path.join(repositoryRoot, 'packages/core/src/assets/postcards'), {
+      classics: [{ scenes: classics.map(({ id }) => ({ id: id + '-v3' })) }],
+      landmarks,
+      'rights-review': references,
+    }),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],

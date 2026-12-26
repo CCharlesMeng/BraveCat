@@ -8,19 +8,18 @@ import type {
 } from './itinerary'
 import type {
   ContentSelector,
-  PostcardRecipe,
+  PostcardHistory,
   TripContent,
 } from './selection'
 import type { CatId, PortraitId } from './ids'
 import { resolvePackEffects } from './packEffects'
 
-export interface PlanTripRequest extends ItineraryRequest {
+export interface PlanTripRequest extends ItineraryRequest, PostcardHistory {
   storyContext?: StorySelectionContext
   travelerName?: string
   travelerCatId: CatId
   portraitId: PortraitId
   catalog: AssetCatalog
-  recentPostcardRecipes?: readonly Pick<PostcardRecipe, 'scene' | 'copy'>[]
 }
 
 export interface PlannedTrip {
@@ -72,6 +71,7 @@ export const createPlanTrip = (
     portraitId: request.portraitId,
     catalog: request.catalog,
     recentPostcardRecipes: request.recentPostcardRecipes,
+    earlierCopyByScene: request.earlierCopyByScene,
     packEffects,
   }, random)
 

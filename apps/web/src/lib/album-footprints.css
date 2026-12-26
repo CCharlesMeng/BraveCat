@@ -1,0 +1,85 @@
+.drawer .album-tabs {
+  flex: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 15px 0 0;
+  gap: 2px;
+}
+.drawer .album-tabs button {
+  min-width: 0;
+  padding: 4px 0;
+  color: #585e4c;
+  font-size: 13px;
+}
+.drawer .album-tabs span {
+  color: #66705a;
+  margin-left: 2px;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.drawer .album-content { margin-top: 12px; }
+.footprint-summary, .letter-progress, .postmark-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.footprint-summary {
+  width: 100%;
+  padding: 5px 3px 11px;
+  margin-bottom: 10px;
+  border: none;
+  border-bottom: 1px dashed #92866666;
+  background: transparent;
+  font-size: 13px;
+  cursor: pointer;
+}
+.footprint-summary > span:last-child { color: #8e5035; }
+.footprint-summary > span:last-child span { font-size: 17px; }
+.album-content .postcard-collection-card {
+  position: relative;
+  grid-template-rows: auto 1fr;
+  min-height: 0;
+}
+.album-content .postcard-thumbnail { aspect-ratio: 4 / 3; width: 100%; }
+.album-content .collection-copy strong { font-size: 14px; }
+.album-content .postmark-line { font-size: 11px; color: #726b5b; }
+.postmark-line span, .letter-progress span:last-child { color: #526548; }
+.letter-progress {
+  font-size: 14px;
+  padding: 0 4px;
+}
+.revisit-seal, .revisit-letter span {
+  color: #90452f;
+  background: #fff7e5f5;
+  border: 1px solid #ad694dba;
+  padding: 3px 6px;
+  border-radius: 5px;
+  letter-spacing: .05em;
+  font-size: 12px;
+}
+.revisit-seal {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  transform: rotate(4deg);
+}
+.drawer .revisit-letter {
+  padding: 11px 0;
+  border-block: 1px dashed #b89c796b;
+  color: #80523d;
+  text-align: center;
+  font-size: 14px;
+  background: linear-gradient(90deg, transparent, #e6b99533, transparent);
+}
+.revisit-letter span {
+  display: inline-block;
+  margin-right: 9px;
+  transform: rotate(-6deg);
+}
+@media (max-width: 385px) {
+  .drawer .album-tabs span { display: block; margin: 2px 0 0; }
+  .album-content .collection-copy { padding: 8px; }
+  .footprint-summary { font-size: 12px; }
+}

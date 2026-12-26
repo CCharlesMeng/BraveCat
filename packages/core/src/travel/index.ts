@@ -10,7 +10,7 @@ import {
 } from '../itinerary'
 import type { CatId, DestinationId, PortraitId } from '../ids'
 import type { PlanTrip, PlannedTrip } from '../planTrip'
-import type { PostcardRecipe } from '../selection'
+import type { PostcardHistory } from '../selection'
 
 export const createSeededRandom = (seed: number): RandomSource => {
   let value = seed >>> 0
@@ -43,14 +43,13 @@ export type TravelState =
     itemOutcomes: readonly PlannedItemOutcome[]
   }
 
-export interface TravelAdvanceInput {
+export interface TravelAdvanceInput extends PostcardHistory {
   storyContext?: StorySelectionContext
   travelerName?: string
   now: number
   pack: readonly PackedItem[]
   portraitId?: PortraitId
   wishDestinationId?: DestinationId
-  recentPostcardRecipes?: readonly Pick<PostcardRecipe, 'scene' | 'copy'>[]
 }
 
 export type TravelPresence = 'home' | 'waiting' | 'traveling' | 'returned'
@@ -96,6 +95,7 @@ export const createTravelLifecycle = (
         portraitId: input.portraitId ?? config.portraitId,
         catalog: config.catalog,
         recentPostcardRecipes: input.recentPostcardRecipes,
+        earlierCopyByScene: input.earlierCopyByScene,
       }, random)
       const notes = config.catalog.copy.travelNotes
       if (notes.length === 0) {

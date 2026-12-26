@@ -76,8 +76,18 @@
     </div>
   {/if}
 </article>
+{#if 'work' in composition && composition.work}
+  <small class="inspiration">场景灵感来自《{composition.work}》</small>
+{/if}
 
 <style>
+  .inspiration {
+    display: block;
+    color: #716a59;
+    font-size: 0.78rem;
+    text-align: center;
+  }
+
   .postcard {
     position: relative;
     overflow: hidden;
